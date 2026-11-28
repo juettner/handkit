@@ -34,7 +34,7 @@ Jetpack Compose, reading the same `hand.json`. See "On Android" below.
 | `GlyphView` | Shows one drawing as a picture, fitted to its frame. For drawings kept under a name (`hand.drawings(named: "envelope")`): pass their names to `HandEditor(drawings:)` and they get a row of their own on the drawing page. |
 | `HandStore` | Loads `hand.json` (drawn on this phone if there is one, otherwise the one shipped in the app) and saves what the editor draws. `reset()` forgets it all. |
 | `Tools/hand_subset.py` | Cuts a hand down to the letters of one line, for shipping a written line without shipping the hand. |
-| `HandEditor` | The drawing page: draw each character on a ruled square, try a sentence, send the hand as a file. It also asks for the app's icon (the "app icon" entry in the row of pictures): there the square is the icon, and "send the icon" hands over the 1024 x 1024 `icon.png`. `HandEditor(icon: false)` leaves that out. For a picture your app shows very small, `HandEditor(drawings:labels:sizes:)` takes the size in points: the square then has a box of that shape to fill and shows each kept drawing at its real size. `hints:` takes a sentence about a picture (what it is of, where the app shows it), shown under the square while it is drawn, and `references:` a few ways to draw it (each a `Glyph`), shown small and grey beside the square: tap one and it lies pale in the square to be traced over, and only the ink drawn on top is kept. When the letters, digits and common punctuation are drawn the page opens at the first picture in `drawings` not drawn yet (before the marks a note seldom needs, the "@" and after), and "keep" on a picture goes on to the next one still waiting. `HandEditor(tools: false)` leaves out what only an app's builder needs (sending and loading the hand file, pictures by name), for an app whose own pages do that; `start:` opens the page at a character. On an iPad the page is two columns. iOS only. |
+| `HandEditor` | The drawing page: draw each character on a ruled square, try a sentence, send the hand as a file. It also asks for the app's icon (the "app icon" entry in the row of pictures): there the square is the icon, and "send the icon" hands over the 1024 x 1024 `icon.png`. `HandEditor(icon: false)` leaves that out. For a picture your app shows very small, `HandEditor(drawings:labels:sizes:)` takes the size in points: the square then has a box of that shape to fill and shows each kept drawing at its real size. `hints:` takes a sentence about a picture (what it is of, where the app shows it), shown under the square while it is drawn, and `references:` a few ways to draw it (each a `Glyph`), shown small and gray beside the square: tap one and it lies pale in the square to be traced over, and only the ink drawn on top is kept. When the letters, digits and common punctuation are drawn the page opens at the first picture in `drawings` not drawn yet (before the marks a note seldom needs, the "@" and after), and "keep" on a picture goes on to the next one still waiting. `HandEditor(tools: false)` leaves out what only an app's builder needs (sending and loading the hand file, pictures by name), for an app whose own pages do that; `start:` opens the page at a character. On an iPad the page is two columns. iOS only. |
 | `SignaturePad` | The signing page: sign on a line, keep a few. Each is a `Glyph`, and `Handwriting(signatures:)` signs under a line with one of them. iOS only. |
 | `Tools/picture_guides.py` | The ways to draw each picture P.S. uses, written as geometry: it fills in the `references` lists of the app and the demo, and `--sheet guides.png` draws them all on one sheet. |
 | `Tools/hand_font.py` | Turns a `hand.json` into a real `.ttf`, for text that cannot be drawn stroke by stroke (a text field being typed in). |
@@ -86,7 +86,7 @@ let hand = Hand(data: bytesFromTheServer)
 ```
 
 Options on `Handwriting`: `size` (the point size a typed line of the same
-height would have), `ink` (colour), `speed` (letters per second; 0 shows the
+height would have), `ink` (color), `speed` (letters per second; 0 shows the
 line already written), `haptics`, `playful` (the rare drawings and scribbles),
 `seed` (write the same text a different way), `looseness` (how unevenly the
 letters are put down; 1 is the usual hand), `slant` (how far they lean
@@ -137,7 +137,7 @@ in Debug builds:
    picked between evenly), **occasional** (variety, about one time in five)
    or **rare** (a surprise, about one in thirty: an "i" dotted with a heart).
    "forget" removes just that one.
-3. Under the square, "ink" and "color" set the pen's colour, and the three
+3. Under the square, "ink" and "color" set the pen's color, and the three
    short lines beside them set its line: fine, medium or bold. Both are
    chosen stroke by stroke and kept with the stroke (`colors` and `widths`
    in the file), so a letter can be in ink with a red heart, and a picture
@@ -150,7 +150,7 @@ Letters drawn on the device win over the shipped file, so you see your work
 as you go. A hand drawn elsewhere (an iPad and a Pencil) comes in with "use a
 hand file".
 
-To match your app's look, pass a `HandStyle` (colours and one typeface):
+To match your app's look, pass a `HandStyle` (colors and one typeface):
 
 ```swift
 var style = HandStyle.journal
@@ -270,7 +270,7 @@ uv run Tools/hand_font.py my-hand.json -o Hand.ttf --family "My Hand"
 (`uv` installs fonttools and shapely for the run. Without it: `pip install
 fonttools shapely`, then `python3 Tools/hand_font.py ...`.) The tool reads the
 pen's sizes out of `Sources/HandKit/Written.swift`, so the font and the pen
-agree. (The Android pen keeps its own copy of those numbers, in `Written.kt`.) A stroke's thickness is kept. Colour is lost: a font is one colour.
+agree. (The Android pen keeps its own copy of those numbers, in `Written.kt`.) A stroke's thickness is kept. Color is lost: a font is one color.
 
 Only a letter's usual drawings take turns in the font. Occasional and rare
 ones are left for the app to ask for (the OpenType features `ss01`, `ss02`
@@ -294,7 +294,7 @@ python3 Tools/hand_svg.py my-hand.json "good morning, love" -o note.svg
 
 It needs nothing but Python, and the page needs no script: the animation is
 a few lines of CSS inside the picture. The picture holds the strokes of that
-one line, so the hand file itself is not published. A stroke's colour and
+one line, so the hand file itself is not published. A stroke's color and
 thickness are kept, and so are crossing out, the rare drawings and each
 letter's own shade of ink. `"\n"` in the text starts a new line; `--center`,
 `--size`, `--ink`, `--seed`, `--plain`, `--slant`, `--delay` and `--speed`
