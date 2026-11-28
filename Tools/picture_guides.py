@@ -103,7 +103,7 @@ def rounded(x0, y0, x1, y1, r):
 
 
 def heart(cx, cy, width):
-    """A heart, from its lower point round and back, centred on cx, cy."""
+    """A heart, from its lower point round and back, centered on cx, cy."""
     def at(t):
         return (16 * math.sin(t) ** 3,
                 -(13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)))
@@ -304,7 +304,7 @@ def candle():
 
 def candle_flame():
     plain = [teardrop(0.94, 3.52, 1.88, 3.52)]
-    # Leaning, as in a draught.
+    # Leaning, as in a draft.
     leaning = [curve(
         (1.25, 0.0), (0.75, 1.05), (0.2, 1.8), (0.05, 2.55), (0.3, 3.2), (0.9, 3.5),
         (1.45, 3.3), (1.8, 2.8), (1.82, 2.15), (1.55, 1.45), (1.3, 0.8), (1.25, 0.0),

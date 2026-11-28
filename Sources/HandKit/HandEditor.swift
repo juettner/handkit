@@ -26,7 +26,7 @@
 //    two pale letters   an "n" you have already drawn, once on each side,
 //                       as far from your ink as the pen will really put it.
 //                       They move out as the letter grows, so what you see
-//                       is the letter between two neighbours on the page.
+//                       is the letter between two neighbors on the page.
 //
 //  Where the letter sits from left to right is not kept: on "keep" the ink
 //  is measured from its own left edge to its own right edge, and the pen
@@ -62,13 +62,13 @@
 //  drawing is kept in the hand under the name "app-icon" like any other
 //  picture, so it travels in hand.json and can be drawn again later.
 //
-//  The pen can change colour between strokes ("ink" or "colour", with the
-//  swatch choosing which colour), and each stroke remembers its own. That is
+//  The pen can change color between strokes ("ink" or "color", with the
+//  swatch choosing which color), and each stroke remembers its own. That is
 //  how a letter stays in ink while its heart is red. The icon keeps its
-//  colours too.
+//  colors too.
 //
 //  It can change its line the same way: the three short lines beside the
-//  colour are fine, medium and bold. Each stroke remembers which it was drawn
+//  color are fine, medium and bold. Each stroke remembers which it was drawn
 //  with, so a picture can have a bold outline and fine detail, and a letter
 //  drawn bold is written bold. Medium is the pen's usual line (Pen.nib).
 //
@@ -190,15 +190,15 @@ public struct HandEditor: View {
     @State private var index = 0
     /// Finished strokes of the letter being drawn, in fractions of the square.
     @State private var strokes: [[CGPoint]] = []
-    /// The colour of each finished stroke, 0xRRGGBB, or -1 for ordinary ink.
+    /// The color of each finished stroke, 0xRRGGBB, or -1 for ordinary ink.
     @State private var inks: [Int] = []
-    /// Whether the pen is drawing in colour, and which. Chosen per stroke, so
+    /// Whether the pen is drawing in color, and which. Chosen per stroke, so
     /// a letter can be in ink with only its heart in red.
     @State private var inColour = false
     @State private var colour: Color
     /// How thick each finished stroke is, as a multiple of the usual line.
     @State private var weights: [Double] = []
-    /// The line the pen is drawing with. Chosen per stroke, like the colour.
+    /// The line the pen is drawing with. Chosen per stroke, like the color.
     @State private var weight = LineWeight.medium
     /// The stroke under the finger.
     @State private var current: [CGPoint] = []
@@ -230,7 +230,7 @@ public struct HandEditor: View {
 
     /// - Parameters:
     ///   - store: where the drawings are kept. The shared store unless you keep more than one hand.
-    ///   - style: the page's colours and typeface.
+    ///   - style: the page's colors and typeface.
     ///   - sample: the sentence "try it" writes.
     ///   - drawings: names of pictures your app uses (see `Hand.drawings(named:)`).
     ///     They get a row of their own at the top, waiting to be drawn, with
@@ -246,7 +246,7 @@ public struct HandEditor: View {
     ///     the square while it is being drawn, ahead of the page's own advice:
     ///     what the picture is of and where your app shows it.
     ///   - references: a few ways to draw a picture, by its name, shown small
-    ///     and grey beside the square while it is being drawn. Tapping one
+    ///     and gray beside the square while it is being drawn. Tapping one
     ///     lays it in the square, pale, to be traced over; it is never kept,
     ///     only the ink drawn on top of it. Each is a `Glyph`, so it can be a
     ///     drawing from another hand or a few strokes written out in code.
@@ -626,7 +626,7 @@ public struct HandEditor: View {
         }
     }
 
-    /// The ways to draw this picture, if the app gave any: small and grey, in
+    /// The ways to draw this picture, if the app gave any: small and gray, in
     /// a row. Tap one and it lies in the square to be traced; tap it again
     /// and it is taken away. Like the row of kept drawings, the one picked
     /// has a border in ink.
@@ -703,7 +703,7 @@ public struct HandEditor: View {
     }
 
     /// The pictures the app uses, by name, always in view like the alphabet
-    /// above them: ink is where you are, dark grey has been drawn, pale grey
+    /// above them: ink is where you are, dark gray has been drawn, pale gray
     /// has not. Nobody has to type a name and get it right.
     private var pictureRow: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -837,8 +837,8 @@ public struct HandEditor: View {
 
     /// Everything that can be drawn, in one row, to jump straight to any of it:
     /// "scribble" first, where it cannot be missed, then the letters in a row
-    /// that scrolls sideways. Ink is where you are, dark grey has been drawn,
-    /// pale grey has not. Walking there with "skip" took seventy taps.
+    /// that scrolls sideways. Ink is where you are, dark gray has been drawn,
+    /// pale gray has not. Walking there with "skip" took seventy taps.
     private var strip: some View {
         HStack(spacing: 16) {
             Word("scribble", tone: isScribble ? .ink : .grey, marked: isScribble, size: TypeSize.small) { go(to: Hand.scribble) }
@@ -889,7 +889,7 @@ public struct HandEditor: View {
             Canvas { graphics, size in
                 let s = size.width
                 // An icon is not written on lines: its square shows the shape iOS
-                // cuts it to, and a small cross at the middle to centre against.
+                // cuts it to, and a small cross at the middle to center against.
                 let rules: [(y: CGFloat, color: Color, dash: [CGFloat])] = isIcon ? [] : [
                     (Ruling.tall, style.rule, []),
                     (Ruling.middle, style.faint, [4, 6]),
@@ -963,7 +963,7 @@ public struct HandEditor: View {
                         path.addLine(to: CGPoint(x: x, y: Ruling.baseline * s + 5))
                         graphics.stroke(path, with: .color(style.faint), lineWidth: 1)
                     }
-                    // The pale neighbours, placed as the pen will place them: one
+                    // The pale neighbors, placed as the pen will place them: one
                     // letter gap from the edges of the ink. Only finished strokes
                     // count, so nothing moves while the finger is down. Before the
                     // first stroke they stand outside the two uprights.
@@ -991,7 +991,7 @@ public struct HandEditor: View {
                 }
                 for (number, stroke) in (strokes + [current]).enumerated() where !stroke.isEmpty {
                     let scaled = stroke.map { CGPoint(x: $0.x * s, y: $0.y * s) }
-                    // Finished strokes keep the colour and the line they were drawn
+                    // Finished strokes keep the color and the line they were drawn
                     // with; the one under the finger shows the pen as it is now.
                     let shade: Color = number < strokes.count ? strokeColor(number) : (inColour ? colour : style.ink)
                     let thick = weights.indices.contains(number) ? CGFloat(weights[number]) : weight.rawValue
@@ -1027,7 +1027,7 @@ public struct HandEditor: View {
         .accessibilityLabel("Drawing square for \(label(character))")
     }
 
-    /// The colour a finished stroke in the square was drawn in.
+    /// The color a finished stroke in the square was drawn in.
     private func strokeColor(_ number: Int) -> Color {
         inks.indices.contains(number) && inks[number] >= 0 ? Color(hex: UInt32(inks[number])) : style.ink
     }
@@ -1088,7 +1088,7 @@ public struct HandEditor: View {
     }
 
     /// Writes a kept icon drawing as the picture Xcode wants: a 1024 by 1024
-    /// PNG, the page's paper behind it, each stroke in its own colour. Saved as
+    /// PNG, the page's paper behind it, each stroke in its own color. Saved as
     /// icon.png, so it can replace the file of that name in the app's
     /// AppIcon.appiconset as it is. The corners are left square: iOS cuts them.
     private func writeIcon(_ glyph: Glyph) -> URL? {
@@ -1302,7 +1302,7 @@ enum LineWeight: CGFloat, CaseIterable {
 /// Choosing the pen's line: three short lines, each as thick (in proportion)
 /// as the line it picks. The one in ink is the pen's; the others are pale.
 /// They are pictures and not words because a line shows its own thickness
-/// better than "medium" does, and three words would not fit beside the colour
+/// better than "medium" does, and three words would not fit beside the color
 /// on a phone. A screen reader hears the words.
 struct LineChoice: View {
     @Environment(\.handStyle) private var style
@@ -1332,7 +1332,7 @@ struct LineChoice: View {
     }
 }
 
-/// Small grey text: a count, a hint.
+/// Small gray text: a count, a hint.
 struct Small: View {
     @Environment(\.handStyle) private var style
     let text: String
@@ -1388,7 +1388,7 @@ struct PressedStyle: ButtonStyle {
 }
 
 private extension Color {
-    /// The colour as 0xRRGGBB, for saving a pen colour with a drawing.
+    /// The color as 0xRRGGBB, for saving a pen color with a drawing.
     var hex: Int {
         var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
         UIColor(self).getRed(&red, green: &green, blue: &blue, alpha: &alpha)

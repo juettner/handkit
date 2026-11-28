@@ -11,7 +11,7 @@
 //          GlyphView(envelope).frame(width: 44, height: 44)
 //      }
 //
-//  The drawing keeps its proportions, is centred, and keeps the colours its
+//  The drawing keeps its proportions, is centered, and keeps the colors its
 //  strokes were drawn in. The line is as thick, against the drawing, as the
 //  pen was on the ruled square, so a picture shown small has a fine line and
 //  one shown large a bold one, as if the paper had been scaled. A stroke
@@ -52,10 +52,10 @@ public struct GlyphView: View {
         }
     }
 
-    /// The drawing's strokes moved and scaled to sit centred in `size`, and
+    /// The drawing's strokes moved and scaled to sit centered in `size`, and
     /// how thick a medium line is at that scale (a stroke drawn finer or
     /// bolder multiplies it by `glyph.width(of:)`). Nil for a drawing with no
-    /// points. The strokes keep their numbers, so the colour and the width
+    /// points. The strokes keep their numbers, so the color and the width
     /// of each can still be looked up.
     static func fit(_ glyph: Glyph, in size: CGSize) -> (strokes: [[CGPoint]], line: CGFloat)? {
         let strokes = glyph.points

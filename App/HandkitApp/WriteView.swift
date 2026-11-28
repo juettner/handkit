@@ -123,7 +123,7 @@ struct WriteView: View {
         .background(Theme.paper.ignoresSafeArea())
         .onAppear { if shown.isEmpty { shown = text } }
         // Runs again each time `text` changes, and the run before it is
-        // cancelled: so the pen gets the words only once the typing has paused.
+        // canceled: so the pen gets the words only once the typing has paused.
         .task(id: text) {
             try? await Task.sleep(for: .milliseconds(700))
             if !Task.isCancelled { shown = text }

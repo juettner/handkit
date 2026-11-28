@@ -120,7 +120,7 @@ const val MOST_SIGNATURES = 5
  * @param signatures the list this page shows.
  * @param onChange called with the whole new list when one is added or removed.
  * @param limit the most that may be kept.
- * @param style the page's colours and typeface.
+ * @param style the page's colors and typeface.
  * @param onClose what "back" does.
  */
 @Composable
@@ -403,7 +403,7 @@ private fun PadWord(
     }
 }
 
-/** Small grey text: a count, a hint. */
+/** Small gray text: a count, a hint. */
 @Composable
 private fun PadSmall(text: String, style: HandStyle, modifier: Modifier = Modifier) {
     BasicText(text, modifier, style = TextStyle(color = style.grey, fontSize = 13.sp, lineHeight = 18.sp, fontFamily = style.font))
