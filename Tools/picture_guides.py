@@ -236,6 +236,25 @@ def map_():
     return [marked, pinned, old]
 
 
+def again():
+    def head(tip, back, spread):
+        """An arrowhead at `tip`: two barbs, `back` along x and `spread` either side in y."""
+        return line((tip[0] - back, tip[1] - spread), tip, (tip[0] - back, tip[1] + spread))
+    # Most of a circle, clockwise from the upper right to a little past twelve, and its head.
+    end = (1.5 + 1.3 * math.cos(math.radians(280)), 1.5 + 1.3 * math.sin(math.radians(280)))
+    loop = [arc(1.5, 1.5, 1.3, 1.3, -20, 280), head(end, 0.55, 0.5)]
+    # Two arrows chasing each other round, one over the top and one under.
+    over = (1.5 + 1.3 * math.cos(math.radians(340)), 1.5 + 1.3 * math.sin(math.radians(340)))
+    under = (1.5 + 1.3 * math.cos(math.radians(160)), 1.5 + 1.3 * math.sin(math.radians(160)))
+    pair = [
+        arc(1.5, 1.5, 1.3, 1.3, 200, 340), line((over[0] - 0.6, over[1] - 0.15), over, (over[0] + 0.05, over[1] - 0.65)),
+        arc(1.5, 1.5, 1.3, 1.3, 20, 160), line((under[0] + 0.6, under[1] + 0.15), under, (under[0] - 0.05, under[1] + 0.65)),
+    ]
+    # A line that goes out, turns back under itself and ends in a head: the way "return" is drawn on a key.
+    back = [join([(0.9, 0.0), (2.4, 0.0)], arc(2.4, 0.9, 0.9, 0.9, 270, 450), [(2.4, 1.8), (0.0, 1.8)]), line((0.6, 1.25), (0.0, 1.8), (0.6, 2.35))]
+    return [loop, pair, back]
+
+
 def heart_halves(cx, cy, width):
     """The same heart in two strokes, each from the dip at the top down to the point."""
     whole = heart(cx, cy, width)
@@ -442,6 +461,7 @@ GUIDES = [
     ("envelope-open", envelope_open),
     ("drawer", drawer),
     ("map", map_),
+    ("again", again),
     ("heart", hearts),
     ("flashlight", flashlight),
     ("candle", candle),
