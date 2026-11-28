@@ -236,6 +236,21 @@ def map_():
     return [marked, pinned, old]
 
 
+def mixtape():
+    wide, tall = 3.36, 2.18
+    shell = rounded(0, 0, wide, tall, 0.16)
+    label = rect(0.36, 0.3, wide - 0.36, 1.34)
+    hubs = [circle(1.02, 0.98, 0.2), circle(wide - 1.02, 0.98, 0.2)]
+    # The thicker part along the bottom edge, where the player's head meets the tape.
+    foot = line((0.62, tall), (0.8, 1.66), (wide - 0.8, 1.66), (wide - 0.62, tall))
+    plain = [shell, label] + hubs + [foot]
+    # Made for somebody: a line written on the label, and a heart between the hubs.
+    loved = [shell, label, line((0.6, 0.56), (2.3, 0.56))] + hubs + [heart(wide / 2, 0.98, 0.42), foot]
+    # The little window onto the tape between the hubs, as on a bought one.
+    windowed = [shell, label] + hubs + [rect(1.36, 0.82, wide - 1.36, 1.14), foot]
+    return [plain, loved, windowed]
+
+
 def heart_halves(cx, cy, width):
     """The same heart in two strokes, each from the dip at the top down to the point."""
     whole = heart(cx, cy, width)
@@ -442,6 +457,7 @@ GUIDES = [
     ("envelope-open", envelope_open),
     ("drawer", drawer),
     ("map", map_),
+    ("mixtape", mixtape),
     ("heart", hearts),
     ("flashlight", flashlight),
     ("candle", candle),
