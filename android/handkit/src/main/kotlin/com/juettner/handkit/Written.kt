@@ -115,7 +115,7 @@ data class Mark(
     /** The stroke's darkness once dry. 1 is full ink. */
     val ink: Double,
     val width: Double,
-    /** The colour the stroke was drawn in as 0xRRGGBB, or null for ordinary ink. */
+    /** The color the stroke was drawn in as 0xRRGGBB, or null for ordinary ink. */
     val color: Int?,
 )
 

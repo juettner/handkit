@@ -145,7 +145,7 @@ public struct Handwriting: View {
     let hand: Hand
     /// The type size a typed line of the same height would have, in points.
     var size: CGFloat = 30
-    /// The colour of ordinary ink. Strokes drawn in a colour of their own keep it.
+    /// The color of ordinary ink. Strokes drawn in a color of their own keep it.
     var ink: Color = HandStyle.journal.ink
     /// Letters per second, on average. Zero or less writes nothing: the line is just there.
     var speed: Double = Pen.lettersPerSecond

@@ -86,7 +86,7 @@ public struct SignaturePad: View {
     /// - Parameters:
     ///   - signatures: the list this page adds to and removes from.
     ///   - limit: the most that may be kept.
-    ///   - style: the page's colours and typeface.
+    ///   - style: the page's colors and typeface.
     ///   - onClose: what "back" does. Left out, it dismisses the page.
     public init(
         signatures: Binding<[Glyph]>,

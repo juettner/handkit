@@ -1,12 +1,12 @@
 //
 //  HandStyle.kt
 //
-//  The few colours and the one typeface the signing page (SignaturePad)
+//  The few colors and the one typeface the signing page (SignaturePad)
 //  uses, so it can look like the app it is in. The pen itself needs only an
-//  ink colour, which `Handwriting` takes directly.
+//  ink color, which `Handwriting` takes directly.
 //
 //  `journal` is the look these came from: white paper, near-black ink, warm
-//  greys. Pass your own to change any of it:
+//  grays. Pass your own to change any of it:
 //
 //      SignaturePad(..., style = HandStyle.journal.copy(ink = Color(0xFF23263A)))
 //
@@ -42,5 +42,5 @@ data class HandStyle(
     }
 }
 
-/** A colour from 0xRRGGBB, the way a stroke's colour is kept in a hand. (Compose wants the alpha too: 0xAARRGGBB.) */
+/** A color from 0xRRGGBB, the way a stroke's color is kept in a hand. (Compose wants the alpha too: 0xAARRGGBB.) */
 internal fun inkColor(rgb: Int): Color = Color(0xFF000000 or (rgb.toLong() and 0xFFFFFF))

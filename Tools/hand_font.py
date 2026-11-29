@@ -49,7 +49,7 @@ The same borrowing as Hand.swift: a missing capital uses the small letter
 (and the other way round), curly quotes and long dashes use the plain ones,
 and accented letters use the letter without the accent.
 
-What is lost: colour. A stroke drawn in red is in the font, in ink.
+What is lost: color. A stroke drawn in red is in the font, in ink.
 Characters that were never drawn are left out, and iOS fills them in from
 the system font, so draw the whole list before using this for real text.
 

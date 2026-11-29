@@ -224,7 +224,7 @@ struct PublishPart: View {
         }
     }
 
-    /// A labelled line to type on, in the app's own type.
+    /// A labeled line to type on, in the app's own type.
     private func field<Content: View>(_ label: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(label)

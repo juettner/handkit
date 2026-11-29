@@ -40,7 +40,7 @@
 //
 //      { "glyphs": { "a": [ { "strokes": [[x0, y0, x1, y1, ...]], "advance": 0.8 } ] } }
 //
-//  A stroke can also carry its own colour and its own thickness ("colors"
+//  A stroke can also carry its own color and its own thickness ("colors"
 //  and "widths", one entry per stroke). Both are left out of the file when
 //  the drawing is all ordinary ink in the usual line.
 //
@@ -64,7 +64,7 @@ public struct Glyph: Codable, Equatable {
     /// out of the file unless set. (`rare` wins if a file has both.)
     public var occasional: Bool?
 
-    /// The colour of each stroke as 0xRRGGBB, in the same order as `strokes`,
+    /// The color of each stroke as 0xRRGGBB, in the same order as `strokes`,
     /// with -1 for ordinary ink. Left out when the whole drawing is in ink.
     public var colors: [Int]?
 
@@ -106,7 +106,7 @@ public struct Glyph: Codable, Equatable {
         }
     }
 
-    /// The colour a stroke was drawn in, or nil for ordinary ink.
+    /// The color a stroke was drawn in, or nil for ordinary ink.
     public func color(of stroke: Int) -> Color? {
         hex(of: stroke).map { Color(hex: UInt32($0)) }
     }
@@ -318,7 +318,7 @@ public struct Hand: Codable, Equatable {
 }
 
 extension Color {
-    /// A colour from 0xRRGGBB.
+    /// A color from 0xRRGGBB.
     init(hex: UInt32) {
         self.init(
             red: Double((hex >> 16) & 0xFF) / 255,

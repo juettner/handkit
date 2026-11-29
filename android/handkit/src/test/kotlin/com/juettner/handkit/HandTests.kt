@@ -5,7 +5,7 @@
 //  hand can and cannot write, and where the pen puts a line.
 //
 //  These are Tests/HandKitTests/HandTests.swift, test for test, so the two
-//  sides are held to the same behaviour. Run with `./gradlew :handkit:test`
+//  sides are held to the same behavior. Run with `./gradlew :handkit:test`
 //  from handkit/android. They are plain JUnit on the JVM: no phone, no
 //  emulator.
 //
