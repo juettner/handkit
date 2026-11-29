@@ -17,20 +17,20 @@ import SwiftUI
 enum Pictures {
     /// Pictures kept in the hand beside the letters, in the order the drawing
     /// page lists them. P.S. shows the first two as its envelopes, "drawer"
-    /// and "map" pinned at the left of its reader's row of envelopes, "mixtape"
-    /// lying in its reader's drawer once there is one, "heart"
+    /// at the bottom of its reader's page, "map" lying in that drawer, "mixtape"
+    /// beside the map once there is one, "again" at the top left of that page, "heart"
     /// wherever its drawn map marks a place (the one in its widgets),
     /// "flashlight" in the middle of the dark page of a note read under the
     /// covers, "candle" and "candle-flame" the same way for a note read by
     /// candlelight, "seashell" on a note that came with the writer's voice,
     /// and the last three in the strip at the top of its reader's page.
-    static let names = ["envelope-sealed", "envelope-open", "drawer", "map", "mixtape", "heart", "flashlight", "candle", "candle-flame", "seashell", "doodle", "status-signal", "status-wifi", "status-battery"]
+    static let names = ["envelope-sealed", "envelope-open", "drawer", "map", "mixtape", "again", "heart", "flashlight", "candle", "candle-flame", "seashell", "doodle", "status-signal", "status-wifi", "status-battery"]
     /// What the drawing page calls the ones whose names would read oddly.
     static let labels = ["candle-flame": "flame", "status-signal": "signal", "status-wifi": "wifi", "status-battery": "battery"]
     /// The pictures P.S. only ever shows small, at these sizes in points, so
     /// the drawing page gives each a box of that shape to fill and shows what
-    /// is kept at its real size: the drawer and the map in its reader's row of
-    /// envelopes (Pinned.swift there), the mixtape in its reader's drawer (the same file), a heart on its drawn map (DrawnMap.swift
+    /// is kept at its real size: the drawer, the map, the mixtape and the arrow for "again"
+    /// on its reader's page (Pinned.swift there), a heart on its drawn map (DrawnMap.swift
     /// in its widgets), the flashlight, the candle and its
     /// flame on a dark page (Reveals.swift), and the three in the strip at the top of its reader's
     /// page (HandStatusBar.swift).
@@ -38,6 +38,7 @@ enum Pictures {
         "drawer": CGSize(width: 44, height: 44),
         "map": CGSize(width: 44, height: 44),
         "mixtape": CGSize(width: 44, height: 44),
+        "again": CGSize(width: 26, height: 26),
         "heart": CGSize(width: 26, height: 24),
         "flashlight": CGSize(width: 44, height: 44),
         "candle": CGSize(width: 30, height: 44),
@@ -49,9 +50,10 @@ enum Pictures {
 
     /// What the drawing page says about a picture while it is being drawn.
     static let hints = [
-        "drawer": "The drawer: where the envelopes that cannot be opened yet are kept. P.S. pins it at the lower left of the reader's row of envelopes, with \"drawer\" written under it. Only the first one you keep is used.",
-        "map": "The map: everywhere a note has found the reader. P.S. pins it beside the drawer, with \"map\" written under it. Only the first one you keep is used.",
+        "drawer": "The drawer: where every note that is not on the page is kept. P.S. puts it at the bottom of the reader's page once the paper is tapped, by itself, and a tap or a pull upward slides the drawer up. Only the first one you keep is used.",
+        "map": "The map: everywhere a note has found the reader. P.S. lays it in the drawer, small, with \"the map\" written beside it. Only the first one you keep is used.",
         "mixtape": "The mixtape: the songs the writer sent, on one tape. P.S. lays it in the reader's drawer beside the map, small, once songs on six different cassettes have turned up. A cassette, seen from the front. Only the first one you keep is used.",
+        "again": "Again: an arrow that comes round on itself. P.S. puts it at the top left of the reader's page once the paper is tapped, and a tap on it has the note arrive once more, from the start. Draw it in plain ink: P.S. shows it in a quiet gray. Only the first one you keep is used.",
         "heart": "A heart. P.S. marks a place with one on the reader's drawn map, the one a phone's widgets and a car's screen show: small and pale where a note has found them, larger and red where one is waiting. Draw it in plain ink: P.S. colors it. Keep three or four: the map takes turns between them, so no two places are marked quite alike.",
         "candle": "The candle, not burning: the wax and its wick, and no flame. For a note read by candlelight, the reader's whole screen is black with only this in the middle of it, until they tap to light it. Draw it in plain ink: P.S. shows it pale in the dark, and in ink once the page is lit. Only the first one you keep is used.",
         "candle-flame": "The flame, by itself. P.S. puts it on top of the candle when it is lit, with its foot on the wick, and lets it waver. Fill the box. In plain ink it is shown amber; give it a color of its own to keep that. Only the first one you keep is used.",
@@ -195,6 +197,22 @@ enum Pictures {
                 [1.36, 0.82, 2, 0.82, 2, 0.82, 2, 1.14, 2, 1.14, 1.36, 1.14, 1.36, 1.14, 1.36, 0.82],
                 [0.62, 2.18, 0.8, 1.66, 0.8, 1.66, 2.56, 1.66, 2.56, 1.66, 2.74, 2.18],
             ], advance: 3.36),
+        ],
+        "again": [
+            Glyph(strokes: [
+                [2.52, 1.34, 2.59, 1.67, 2.58, 2.01, 2.47, 2.33, 2.29, 2.62, 2.04, 2.85, 1.74, 3, 1.41, 3.08, 1.07, 3.06, 0.75, 2.96, 0.46, 2.78, 0.23, 2.53, 0.07, 2.22, 0, 1.89, 0.01, 1.55, 0.12, 1.23, 0.3, 0.94, 0.55, 0.72, 0.85, 0.56, 1.18, 0.49, 1.52, 0.5],
+                [0.97, 0, 1.52, 0.5, 1.52, 0.5, 0.97, 1],
+            ], advance: 2.59),
+            Glyph(strokes: [
+                [0.05, 0.84, 0.21, 0.53, 0.46, 0.28, 0.76, 0.09, 1.1, 0, 1.45, 0, 1.79, 0.09, 2.09, 0.28, 2.33, 0.53, 2.49, 0.84],
+                [1.89, 0.69, 2.49, 0.84, 2.49, 0.84, 2.54, 0.19],
+                [2.49, 1.73, 2.33, 2.04, 2.09, 2.3, 1.79, 2.48, 1.45, 2.58, 1.1, 2.58, 0.76, 2.48, 0.46, 2.3, 0.21, 2.04, 0.05, 1.73],
+                [0.65, 1.88, 0.05, 1.73, 0.05, 1.73, 0, 2.38],
+            ], advance: 2.54),
+            Glyph(strokes: [
+                [0.9, 0, 2.4, 0, 2.4, 0, 2.63, 0.03, 2.85, 0.12, 3.04, 0.26, 3.18, 0.45, 3.27, 0.67, 3.3, 0.9, 3.27, 1.13, 3.18, 1.35, 3.04, 1.54, 2.85, 1.68, 2.63, 1.77, 2.4, 1.8, 2.4, 1.8, 2.4, 1.8, 0, 1.8],
+                [0.6, 1.25, 0, 1.8, 0, 1.8, 0.6, 2.35],
+            ], advance: 3.3),
         ],
         "heart": [
             Glyph(strokes: [
