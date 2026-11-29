@@ -53,10 +53,12 @@ struct DemoView: View {
     /// "flashlight" in the middle of the dark page of a note read under the
     /// covers, "candle" and "candle-flame" the same way for a note read by
     /// candlelight, "seashell" on a note that came with the writer's voice,
+    /// "snow-globe", "hourglass", "heartbeat", the three of the "clock" and the two of the
+    /// "compass" on the notes that are read that way (Tricks.swift and Locks.swift there),
     /// and the last three in the strip at the top of its reader's page.
-    static let pictures = ["envelope-sealed", "envelope-open", "drawer", "map", "mixtape", "again", "heart", "flashlight", "candle", "candle-flame", "seashell", "doodle", "status-signal", "status-wifi", "status-battery"]
+    static let pictures = ["envelope-sealed", "envelope-open", "drawer", "map", "mixtape", "again", "heart", "flashlight", "candle", "candle-flame", "seashell", "snow-globe", "hourglass", "heartbeat", "clock", "clock-hour", "clock-minute", "compass", "compass-needle", "doodle", "status-signal", "status-wifi", "status-battery"]
     /// What the drawing page calls the ones whose names would read oddly.
-    static let labels = ["candle-flame": "flame", "status-signal": "signal", "status-wifi": "wifi", "status-battery": "battery"]
+    static let labels = ["candle-flame": "flame", "clock-hour": "hour hand", "clock-minute": "minute hand", "compass-needle": "needle", "status-signal": "signal", "status-wifi": "wifi", "status-battery": "battery"]
     /// The pictures P.S. only ever shows small, at these sizes in points, so
     /// the drawing page gives each a box of that shape to fill and shows what
     /// is kept at its real size: the drawer, the map, the mixtape and the arrow for "again"
@@ -73,6 +75,9 @@ struct DemoView: View {
         "flashlight": CGSize(width: 44, height: 44),
         "candle": CGSize(width: 30, height: 44),
         "candle-flame": CGSize(width: 14, height: 22),
+        "clock-hour": CGSize(width: 16, height: 52),
+        "clock-minute": CGSize(width: 12, height: 82),
+        "compass-needle": CGSize(width: 24, height: 130),
         "status-signal": CGSize(width: 18, height: 12),
         "status-wifi": CGSize(width: 17, height: 12),
         "status-battery": CGSize(width: 27, height: 13),
@@ -89,6 +94,14 @@ struct DemoView: View {
         "candle-flame": "The flame, by itself. P.S. puts it on top of the candle when it is lit, with its foot on the wick, and lets it waver. Fill the box. In plain ink it is shown amber; give it a color of its own to keep that. Only the first one you keep is used.",
         "flashlight": "The flashlight: for a note read under the covers, the reader's whole screen is black with only this in the middle of it, until they tap to turn on the light. Draw it in plain ink: the page is dark, so P.S. shows it in a pale ink. Only the first one you keep is used.",
         "seashell": "A seashell, the kind you would hold to your ear to hear the sea. P.S. puts it on a note that came with the writer's voice, about as wide as three fingers, and the pen draws it stroke by stroke when the note is first opened: the reader holds the phone to their ear to hear it. Only the first one you keep is used.",
+        "snow-globe": "A snow globe, being shaken. For a note read in a snow globe, P.S. shows this by itself where the note will be, with two words under it, and it is all the reader is told: so draw it as an instruction, with the marks either side that say shake me. Once they shake, their whole screen is the inside of the globe. Draw it in plain ink. Only the first one you keep is used.",
+        "hourglass": "An hourglass. For a note read by an hourglass, P.S. shows this by itself on an empty page until the reader turns the phone upside down and back; then the words of the note fall into place from the top. Draw it in plain ink. Only the first one you keep is used.",
+        "heartbeat": "One heartbeat, as a few drawings that P.S. plays in the order you keep them, once a second: the heart at rest first, then swelling, at its fullest, and falling back. It beats like this while a note held to the heart is being held, and goes on beating over the note once it is open. Draw every one in the same place in the square, larger or smaller as the beat goes: P.S. keeps them the size you drew them against each other. The four to trace have corner marks round them; trace the heart and leave the corners. Draw it in plain ink: P.S. colors it red. Keep three or four with again, in order. To change one, forget them all and start from the first.",
+        "clock": "A clock face with no hands: the ring, and whatever marks or numbers you like, twelve at the top. For a note read by a clock, P.S. shows it about as wide as a hand, lays your two hands on it, and the reader drags them to a time. Keep the middle clear. Draw it in plain ink. Only the first one you keep is used.",
+        "clock-hour": "The hour hand of the clock, by itself, pointing straight up. Its lowest point is put on the middle of the clock face and it is turned from there, so start at the bottom of the box and end at the top. It reaches half way to the edge of the face. Only the first one you keep is used.",
+        "clock-minute": "The minute hand of the clock, by itself, pointing straight up. Its lowest point is put on the middle of the clock face and it is turned from there. Longer and thinner than the hour hand: it reaches most of the way to the edge. Only the first one you keep is used.",
+        "compass": "A compass with no needle: the ring, an N at the top, and whatever else you like. For a note that is there only while the reader faces a way, P.S. shows it on an empty page with your needle on it. Keep the middle clear. Draw it in plain ink. Only the first one you keep is used.",
+        "compass-needle": "The needle of the compass, by itself, standing straight up, north at the top. It is turned about its middle, so draw it as long above the middle of the box as below, and make the north end the one you can tell: an arrowhead, or shading. A stroke given a color of its own keeps it, so the north half can be red. Only the first one you keep is used.",
     ]
 
     /// A few ways to draw each picture, shown beside the square: tap one and
@@ -343,6 +356,212 @@ struct DemoView: View {
                 [0.76, 1.87, 0.81, 1.94, 0.87, 2.04, 0.95, 2.15, 1.03, 2.27, 1.13, 2.38, 1.23, 2.46, 1.35, 2.52, 1.48, 2.55, 1.63, 2.58, 1.77, 2.6, 1.89, 2.61, 1.97, 2.63],
                 [1.34, 3.65, 1.22, 3.73, 1.04, 3.73, 0.84, 3.64, 0.68, 3.5, 0.6, 3.34, 0.63, 3.2, 0.74, 3.12, 0.92, 3.12, 1.12, 3.2, 1.28, 3.34, 1.36, 3.51, 1.34, 3.65],
             ], advance: 2.77),
+        ],
+        "snow-globe": [
+            Glyph(strokes: [
+                [1.56, 2.18, 1.26, 1.88, 1.08, 1.48, 1.06, 1.05, 1.19, 0.64, 1.46, 0.3, 1.83, 0.08, 2.25, 0, 2.67, 0.08, 3.04, 0.3, 3.31, 0.64, 3.44, 1.05, 3.42, 1.48, 3.24, 1.88, 2.94, 2.18],
+                [1.35, 2.16, 1.11, 2.82, 1.11, 2.82, 3.39, 2.82, 3.39, 2.82, 3.15, 2.16, 3.15, 2.16, 1.35, 2.16],
+                [1.92, 1, 1.91, 1.03, 1.89, 1.06, 1.85, 1.07, 1.82, 1.06, 1.79, 1.03, 1.78, 1, 1.79, 0.97, 1.81, 0.94, 1.85, 0.93, 1.89, 0.94, 1.91, 0.97, 1.92, 1],
+                [2.72, 0.7, 2.71, 0.74, 2.68, 0.76, 2.65, 0.77, 2.62, 0.76, 2.59, 0.74, 2.58, 0.7, 2.59, 0.67, 2.61, 0.64, 2.65, 0.63, 2.68, 0.64, 2.71, 0.67, 2.72, 0.7],
+                [2.32, 1.5, 2.31, 1.53, 2.29, 1.56, 2.25, 1.57, 2.21, 1.56, 2.19, 1.53, 2.18, 1.5, 2.19, 1.47, 2.21, 1.44, 2.25, 1.43, 2.29, 1.44, 2.31, 1.47, 2.32, 1.5],
+                [2.92, 1.4, 2.91, 1.44, 2.89, 1.46, 2.85, 1.47, 2.81, 1.46, 2.79, 1.44, 2.78, 1.4, 2.79, 1.37, 2.81, 1.34, 2.85, 1.33, 2.89, 1.34, 2.91, 1.36, 2.92, 1.4],
+                [1.72, 1.6, 1.71, 1.64, 1.69, 1.66, 1.65, 1.67, 1.61, 1.66, 1.59, 1.64, 1.58, 1.6, 1.59, 1.57, 1.61, 1.54, 1.65, 1.53, 1.69, 1.54, 1.71, 1.57, 1.72, 1.6],
+                [0.4, 1.75, 0.36, 1.53, 0.35, 1.3, 0.36, 1.07, 0.4, 0.85],
+                [0.03, 1.6, 0.01, 1.45, 0, 1.3, 0.01, 1.15, 0.03, 1],
+                [4.1, 0.85, 4.14, 1.07, 4.15, 1.3, 4.14, 1.53, 4.1, 1.75],
+                [4.47, 1, 4.49, 1.15, 4.5, 1.3, 4.49, 1.45, 4.47, 1.6],
+            ], advance: 4.5),
+            Glyph(strokes: [
+                [1.56, 2.18, 1.26, 1.88, 1.08, 1.48, 1.06, 1.05, 1.19, 0.64, 1.46, 0.3, 1.83, 0.08, 2.25, 0, 2.67, 0.08, 3.04, 0.3, 3.31, 0.64, 3.44, 1.05, 3.42, 1.48, 3.24, 1.88, 2.94, 2.18],
+                [1.35, 2.16, 1.11, 2.82, 1.11, 2.82, 3.39, 2.82, 3.39, 2.82, 3.15, 2.16, 3.15, 2.16, 1.35, 2.16],
+                [1.85, 2, 1.85, 1.5, 1.85, 1.5, 2.25, 1.15, 2.25, 1.15, 2.65, 1.5, 2.65, 1.5, 2.65, 2, 2.65, 2, 1.85, 2],
+                [1.92, 1, 1.91, 1.03, 1.89, 1.06, 1.85, 1.07, 1.82, 1.06, 1.79, 1.03, 1.78, 1, 1.79, 0.97, 1.81, 0.94, 1.85, 0.93, 1.89, 0.94, 1.91, 0.97, 1.92, 1],
+                [2.72, 0.7, 2.71, 0.74, 2.68, 0.76, 2.65, 0.77, 2.62, 0.76, 2.59, 0.74, 2.58, 0.7, 2.59, 0.67, 2.61, 0.64, 2.65, 0.63, 2.68, 0.64, 2.71, 0.67, 2.72, 0.7],
+                [2.32, 1.5, 2.31, 1.53, 2.29, 1.56, 2.25, 1.57, 2.21, 1.56, 2.19, 1.53, 2.18, 1.5, 2.19, 1.47, 2.21, 1.44, 2.25, 1.43, 2.29, 1.44, 2.31, 1.47, 2.32, 1.5],
+                [0.4, 1.75, 0.36, 1.53, 0.35, 1.3, 0.36, 1.07, 0.4, 0.85],
+                [0.03, 1.6, 0.01, 1.45, 0, 1.3, 0.01, 1.15, 0.03, 1],
+                [4.1, 0.85, 4.14, 1.07, 4.15, 1.3, 4.14, 1.53, 4.1, 1.75],
+                [4.47, 1, 4.49, 1.15, 4.5, 1.3, 4.49, 1.45, 4.47, 1.6],
+            ], advance: 4.5),
+            Glyph(strokes: [
+                [1.3, 1.82, 1.15, 1.41, 1.15, 0.98, 1.3, 0.58, 1.59, 0.25, 1.97, 0.05, 2.4, 0, 2.82, 0.1, 3.18, 0.35, 3.42, 0.7, 3.53, 1.12, 3.48, 1.55, 3.28, 1.93, 2.96, 2.22, 2.56, 2.38],
+                [1.12, 1.71, 0.63, 2.21, 0.63, 2.21, 2.71, 3.14, 2.71, 3.14, 2.76, 2.44, 2.76, 2.44, 1.12, 1.71],
+                [2.11, 0.88, 2.09, 0.91, 2.05, 0.92, 2.02, 0.92, 1.99, 0.89, 1.98, 0.86, 1.98, 0.82, 2.01, 0.8, 2.04, 0.78, 2.08, 0.79, 2.1, 0.81, 2.12, 0.85, 2.11, 0.88],
+                [2.96, 0.93, 2.94, 0.96, 2.91, 0.97, 2.87, 0.97, 2.84, 0.95, 2.83, 0.91, 2.84, 0.88, 2.86, 0.85, 2.89, 0.83, 2.93, 0.84, 2.96, 0.86, 2.97, 0.9, 2.96, 0.93],
+                [2.27, 1.5, 2.25, 1.53, 2.22, 1.54, 2.18, 1.54, 2.15, 1.51, 2.14, 1.48, 2.15, 1.44, 2.17, 1.42, 2.2, 1.4, 2.24, 1.41, 2.27, 1.43, 2.28, 1.46, 2.27, 1.5],
+                [2.86, 1.65, 2.84, 1.68, 2.81, 1.69, 2.77, 1.69, 2.74, 1.67, 2.73, 1.63, 2.73, 1.6, 2.76, 1.57, 2.79, 1.56, 2.83, 1.56, 2.85, 1.58, 2.87, 1.62, 2.86, 1.65],
+                [1.68, 1.35, 1.66, 1.38, 1.63, 1.39, 1.59, 1.38, 1.56, 1.36, 1.55, 1.33, 1.56, 1.29, 1.58, 1.26, 1.61, 1.25, 1.65, 1.26, 1.68, 1.28, 1.69, 1.31, 1.68, 1.35],
+                [0.4, 1.73, 0.36, 1.51, 0.35, 1.28, 0.36, 1.05, 0.4, 0.83],
+                [0.03, 1.58, 0.01, 1.43, 0, 1.28, 0.01, 1.13, 0.03, 0.98],
+                [4.1, 0.83, 4.14, 1.05, 4.15, 1.28, 4.14, 1.51, 4.1, 1.73],
+                [4.47, 0.98, 4.49, 1.13, 4.5, 1.28, 4.49, 1.43, 4.47, 1.58],
+            ], advance: 4.5),
+        ],
+        "hourglass": [
+            Glyph(strokes: [
+                [0, 0, 2, 0],
+                [0, 3.2, 2, 3.2],
+                [0.2, 0, 0.2, 0.09, 0.19, 0.21, 0.18, 0.35, 0.18, 0.5, 0.2, 0.66, 0.24, 0.8, 0.33, 0.93, 0.46, 1.07, 0.6, 1.2, 0.74, 1.33, 0.84, 1.47, 0.88, 1.6, 0.84, 1.73, 0.74, 1.87, 0.6, 2, 0.46, 2.13, 0.33, 2.27, 0.24, 2.4, 0.2, 2.54, 0.18, 2.7, 0.18, 2.85, 0.19, 2.99, 0.2, 3.11, 0.2, 3.2],
+                [1.8, 0, 1.8, 0.09, 1.81, 0.21, 1.82, 0.35, 1.82, 0.5, 1.8, 0.66, 1.76, 0.8, 1.67, 0.93, 1.54, 1.07, 1.4, 1.2, 1.26, 1.33, 1.16, 1.47, 1.12, 1.6, 1.16, 1.73, 1.26, 1.87, 1.4, 2, 1.54, 2.13, 1.67, 2.27, 1.76, 2.4, 1.8, 2.54, 1.82, 2.7, 1.82, 2.85, 1.81, 2.99, 1.8, 3.11, 1.8, 3.2],
+            ], advance: 2),
+            Glyph(strokes: [
+                [0, 0, 2, 0],
+                [0, 3.2, 2, 3.2],
+                [0.2, 0, 0.2, 0.09, 0.19, 0.21, 0.18, 0.35, 0.18, 0.5, 0.2, 0.66, 0.24, 0.8, 0.33, 0.93, 0.46, 1.07, 0.6, 1.2, 0.74, 1.33, 0.84, 1.47, 0.88, 1.6, 0.84, 1.73, 0.74, 1.87, 0.6, 2, 0.46, 2.13, 0.33, 2.27, 0.24, 2.4, 0.2, 2.54, 0.18, 2.7, 0.18, 2.85, 0.19, 2.99, 0.2, 3.11, 0.2, 3.2],
+                [1.8, 0, 1.8, 0.09, 1.81, 0.21, 1.82, 0.35, 1.82, 0.5, 1.8, 0.66, 1.76, 0.8, 1.67, 0.93, 1.54, 1.07, 1.4, 1.2, 1.26, 1.33, 1.16, 1.47, 1.12, 1.6, 1.16, 1.73, 1.26, 1.87, 1.4, 2, 1.54, 2.13, 1.67, 2.27, 1.76, 2.4, 1.8, 2.54, 1.82, 2.7, 1.82, 2.85, 1.81, 2.99, 1.8, 3.11, 1.8, 3.2],
+                [0.36, 0.9, 0.43, 0.91, 0.53, 0.93, 0.64, 0.96, 0.76, 0.98, 0.89, 0.99, 1, 1, 1.11, 0.99, 1.24, 0.98, 1.36, 0.96, 1.47, 0.93, 1.57, 0.91, 1.64, 0.9],
+                [1, 1.6, 1, 2.75],
+                [0.42, 3.2, 0.48, 3.13, 0.57, 3.03, 0.67, 2.92, 0.79, 2.81, 0.9, 2.73, 1, 2.7, 1.1, 2.73, 1.21, 2.81, 1.33, 2.92, 1.43, 3.03, 1.52, 3.13, 1.58, 3.2],
+            ], advance: 2),
+            Glyph(strokes: [
+                [0, 0, 2, 0, 2, 0, 1, 1.6, 1, 1.6, 0, 0],
+                [0, 3.2, 2, 3.2, 2, 3.2, 1, 1.6, 1, 1.6, 0, 3.2],
+            ], advance: 2),
+        ],
+        "heartbeat": [
+            Glyph(strokes: [
+                [2, 3.58, 1.96, 3.47, 1.74, 3.17, 1.31, 2.79, 0.88, 2.36, 0.7, 1.88, 0.88, 1.44, 1.31, 1.24, 1.74, 1.36, 1.96, 1.65, 2, 1.8, 2, 1.8, 2.04, 1.65, 2.26, 1.36, 2.69, 1.24, 3.12, 1.44, 3.3, 1.88, 3.12, 2.36, 2.69, 2.79, 2.26, 3.17, 2.04, 3.47, 2, 3.58],
+                [0, 0.3, 0, 0, 0, 0, 0.3, 0],
+                [3.7, 0, 4, 0, 4, 0, 4, 0.3],
+                [4, 3.7, 4, 4, 4, 4, 3.7, 4],
+                [0.3, 4, 0, 4, 0, 4, 0, 3.7],
+            ], advance: 4),
+            Glyph(strokes: [
+                [2, 3.83, 1.96, 3.69, 1.7, 3.35, 1.21, 2.91, 0.71, 2.41, 0.5, 1.86, 0.71, 1.36, 1.21, 1.12, 1.7, 1.26, 1.96, 1.59, 2, 1.77, 2, 1.77, 2.04, 1.59, 2.3, 1.26, 2.79, 1.12, 3.29, 1.36, 3.5, 1.86, 3.29, 2.41, 2.79, 2.91, 2.3, 3.35, 2.04, 3.69, 2, 3.83],
+                [0, 0.3, 0, 0, 0, 0, 0.3, 0],
+                [3.7, 0, 4, 0, 4, 0, 4, 0.3],
+                [4, 3.7, 4, 4, 4, 4, 3.7, 4],
+                [0.3, 4, 0, 4, 0, 4, 0, 3.7],
+            ], advance: 4),
+            Glyph(strokes: [
+                [2, 4.13, 1.95, 3.97, 1.64, 3.57, 1.07, 3.06, 0.49, 2.48, 0.25, 1.84, 0.49, 1.25, 1.07, 0.97, 1.64, 1.14, 1.95, 1.53, 2, 1.73, 2, 1.73, 2.05, 1.53, 2.36, 1.14, 2.93, 0.97, 3.51, 1.25, 3.75, 1.84, 3.51, 2.48, 2.93, 3.06, 2.36, 3.57, 2.05, 3.97, 2, 4.13],
+                [0, 0.3, 0, 0, 0, 0, 0.3, 0],
+                [3.7, 0, 4, 0, 4, 0, 4, 0.3],
+                [4, 3.7, 4, 4, 4, 4, 3.7, 4],
+                [0.3, 4, 0, 4, 0, 4, 0, 3.7],
+            ], advance: 4),
+            Glyph(strokes: [
+                [2, 3.71, 1.96, 3.58, 1.72, 3.26, 1.26, 2.85, 0.8, 2.38, 0.6, 1.87, 0.8, 1.4, 1.26, 1.18, 1.72, 1.31, 1.96, 1.62, 2, 1.78, 2, 1.78, 2.04, 1.62, 2.28, 1.31, 2.74, 1.18, 3.2, 1.4, 3.4, 1.87, 3.2, 2.38, 2.74, 2.85, 2.28, 3.26, 2.04, 3.58, 2, 3.71],
+                [0, 0.3, 0, 0, 0, 0, 0.3, 0],
+                [3.7, 0, 4, 0, 4, 0, 4, 0.3],
+                [4, 3.7, 4, 4, 4, 4, 3.7, 4],
+                [0.3, 4, 0, 4, 0, 4, 0, 3.7],
+            ], advance: 4),
+        ],
+        "clock": [
+            Glyph(strokes: [
+                [4, 2, 3.73, 3, 3, 3.73, 2, 4, 1, 3.73, 0.27, 3, 0, 2, 0.27, 1, 1, 0.27, 2, 0, 3, 0.27, 3.73, 1, 4, 2],
+                [2, 0.5, 2, 0.15],
+                [2.84, 0.55, 2.93, 0.4],
+                [3.45, 1.16, 3.6, 1.08],
+                [3.5, 2, 3.85, 2],
+                [3.45, 2.84, 3.6, 2.92],
+                [2.84, 3.45, 2.93, 3.6],
+                [2, 3.5, 2, 3.85],
+                [1.16, 3.45, 1.08, 3.6],
+                [0.55, 2.84, 0.4, 2.92],
+                [0.5, 2, 0.15, 2],
+                [0.55, 1.16, 0.4, 1.07],
+                [1.16, 0.55, 1.07, 0.4],
+            ], advance: 4),
+            Glyph(strokes: [
+                [4, 2, 3.73, 3, 3, 3.73, 2, 4, 1, 3.73, 0.27, 3, 0, 2, 0.27, 1, 1, 0.27, 2, 0, 3, 0.27, 3.73, 1, 4, 2],
+                [2, 0.55, 2, 0.15],
+                [3.45, 2, 3.85, 2],
+                [2, 3.45, 2, 3.85],
+                [0.55, 2, 0.15, 2],
+            ], advance: 4),
+            Glyph(strokes: [
+                [4, 2.15, 3.73, 3.15, 3, 3.88, 2, 4.15, 1, 3.88, 0.27, 3.15, 0, 2.15, 0.27, 1.15, 1, 0.42, 2, 0.15, 3, 0.42, 3.73, 1.15, 4, 2.15],
+                [2, 0.65, 2, 0.3],
+                [2.84, 0.7, 2.93, 0.55],
+                [3.45, 1.31, 3.6, 1.23],
+                [3.5, 2.15, 3.85, 2.15],
+                [3.45, 2.99, 3.6, 3.07],
+                [2.84, 3.6, 2.93, 3.75],
+                [2, 3.65, 2, 4],
+                [1.16, 3.6, 1.08, 3.75],
+                [0.55, 2.99, 0.4, 3.07],
+                [0.5, 2.15, 0.15, 2.15],
+                [0.55, 1.31, 0.4, 1.22],
+                [1.16, 0.7, 1.07, 0.55],
+                [0.32, 0.75, 0.25, 0.5, 0.32, 0.25, 0.5, 0.07, 0.75, 0, 1, 0.07, 1.18, 0.25],
+                [2.82, 0.25, 3, 0.07, 3.25, 0, 3.5, 0.07, 3.68, 0.25, 3.75, 0.5, 3.68, 0.75],
+                [0.9, 3.9, 0.5, 4.45],
+                [3.1, 3.9, 3.5, 4.45],
+            ], advance: 4),
+        ],
+        "clock-hour": [
+            Glyph(strokes: [
+                [0, 2, 0, 0],
+            ], advance: 0),
+            Glyph(strokes: [
+                [0.3, 2, 0.3, 0],
+                [0, 0.54, 0.3, 0, 0.3, 0, 0.6, 0.54],
+            ], advance: 0.6),
+            Glyph(strokes: [
+                [0.3, 2, 0.3, 0.9],
+                [0.3, 0.9, 0, 0.6, 0, 0.6, 0.3, 0, 0.3, 0, 0.6, 0.6, 0.6, 0.6, 0.3, 0.9],
+            ], advance: 0.6),
+        ],
+        "clock-minute": [
+            Glyph(strokes: [
+                [0, 3.2, 0, 0],
+            ], advance: 0),
+            Glyph(strokes: [
+                [0.23, 3.2, 0.23, 0],
+                [0, 0.41, 0.23, 0, 0.23, 0, 0.45, 0.41],
+            ], advance: 0.45),
+            Glyph(strokes: [
+                [0.23, 3.2, 0.23, 1.44],
+                [0.23, 1.44, 0, 0.96, 0, 0.96, 0.23, 0, 0.23, 0, 0.45, 0.96, 0.45, 0.96, 0.23, 1.44],
+            ], advance: 0.45),
+        ],
+        "compass": [
+            Glyph(strokes: [
+                [4, 2, 3.73, 3, 3, 3.73, 2, 4, 1, 3.73, 0.27, 3, 0, 2, 0.27, 1, 1, 0.27, 2, 0, 3, 0.27, 3.73, 1, 4, 2],
+                [1.8, 0.85, 1.8, 0.35, 1.8, 0.35, 2.2, 0.85, 2.2, 0.85, 2.2, 0.35],
+                [3.55, 2, 3.85, 2],
+                [2, 3.55, 2, 3.85],
+                [0.45, 2, 0.15, 2],
+            ], advance: 4),
+            Glyph(strokes: [
+                [4, 2, 3.73, 3, 3, 3.73, 2, 4, 1, 3.73, 0.27, 3, 0, 2, 0.27, 1, 1, 0.27, 2, 0, 3, 0.27, 3.73, 1, 4, 2],
+                [3.7, 2, 3.47, 2.85, 2.85, 3.47, 2, 3.7, 1.15, 3.47, 0.53, 2.85, 0.3, 2, 0.53, 1.15, 1.15, 0.53, 2, 0.3, 2.85, 0.53, 3.47, 1.15, 3.7, 2],
+                [1.8, 0.85, 1.8, 0.35, 1.8, 0.35, 2.2, 0.85, 2.2, 0.85, 2.2, 0.35],
+                [3.15, 0.85, 3.2, 0.8],
+                [3.5, 2, 3.7, 2],
+                [3.15, 3.15, 3.2, 3.2],
+                [2, 3.5, 2, 3.7],
+                [0.85, 3.15, 0.8, 3.2],
+                [0.5, 2, 0.3, 2],
+                [0.85, 0.85, 0.8, 0.8],
+            ], advance: 4),
+            Glyph(strokes: [
+                [4, 2.6, 3.73, 3.6, 3, 4.33, 2, 4.6, 1, 4.33, 0.27, 3.6, 0, 2.6, 0.27, 1.6, 1, 0.87, 2, 0.6, 3, 0.87, 3.73, 1.6, 4, 2.6],
+                [1.8, 1.45, 1.8, 0.95, 1.8, 0.95, 2.2, 1.45, 2.2, 1.45, 2.2, 0.95],
+                [3.55, 2.6, 3.85, 2.6],
+                [2, 4.15, 2, 4.45],
+                [0.45, 2.6, 0.15, 2.6],
+                [2.3, 0.3, 2.26, 0.45, 2.15, 0.56, 2, 0.6, 1.85, 0.56, 1.74, 0.45, 1.7, 0.3, 1.74, 0.15, 1.85, 0.04, 2, 0, 2.15, 0.04, 2.26, 0.15, 2.3, 0.3],
+            ], advance: 4),
+        ],
+        "compass-needle": [
+            Glyph(strokes: [
+                [0.35, 0, 0.7, 2, 0.7, 2, 0.35, 4, 0.35, 4, 0, 2, 0, 2, 0.35, 0],
+                [0, 2, 0.7, 2],
+            ], advance: 0.7),
+            Glyph(strokes: [
+                [0.35, 4, 0.35, 0],
+                [0, 0.6, 0.35, 0, 0.35, 0, 0.7, 0.6],
+                [0.47, 2, 0.45, 2.06, 0.41, 2.1, 0.35, 2.12, 0.29, 2.1, 0.25, 2.06, 0.23, 2, 0.25, 1.94, 0.29, 1.9, 0.35, 1.88, 0.41, 1.9, 0.45, 1.94, 0.47, 2],
+            ], advance: 0.7),
+            Glyph(strokes: [
+                [0.35, 0, 0.7, 2, 0.7, 2, 0.35, 4, 0.35, 4, 0, 2, 0, 2, 0.35, 0],
+                [0, 2, 0.7, 2],
+                [0.2, 1, 0.5, 1],
+                [0.1, 1.5, 0.6, 1.5],
+            ], advance: 0.7),
         ],
         "doodle": [
             Glyph(strokes: [

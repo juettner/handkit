@@ -471,6 +471,111 @@ def status_battery():
     return [filled, bars, bolt]
 
 
+def snow_globe():
+    def globe(cx, cy, r):
+        # The glass, open at the bottom where it meets its stand, and the stand under it.
+        glass = arc(cx, cy, r, r, 125, 415, 14)
+        stand = line((cx - r * 0.75, cy + r * 0.8), (cx - r * 0.95, cy + r * 1.35), (cx + r * 0.95, cy + r * 1.35), (cx + r * 0.75, cy + r * 0.8), closed=True)
+        return [glass, stand]
+    flakes = [circle(1.1, 1.2, 0.07), circle(1.9, 0.9, 0.07), circle(1.5, 1.7, 0.07), circle(2.1, 1.6, 0.07), circle(0.9, 1.8, 0.07)]
+    # Shaken: a few short curves either side, the way a comic shows something moving.
+    left = [arc(-0.05, 1.5, 0.35, 0.9, 150, 210, 4), arc(-0.4, 1.5, 0.35, 0.7, 155, 205, 4)]
+    right = [arc(3.05, 1.5, 0.35, 0.9, -30, 30, 4), arc(3.4, 1.5, 0.35, 0.7, -25, 25, 4)]
+    plain = globe(1.5, 1.4, 1.2) + flakes + left + right
+    # With something in it: a small house under the snow.
+    house = [line((1.1, 2.2), (1.1, 1.7), (1.5, 1.35), (1.9, 1.7), (1.9, 2.2), closed=True)]
+    homely = globe(1.5, 1.4, 1.2) + house + flakes[:3] + left + right
+    # Tipped over, mid-shake.
+    tipped = turned(globe(1.5, 1.4, 1.2) + flakes, 24, 1.5, 1.6) + left + right
+    return [plain, homely, tipped]
+
+
+def hourglass():
+    def glass(w, h):
+        top = line((0, 0), (w, 0))
+        bottom = line((0, h), (w, h))
+        left = curve((w * 0.1, 0), (w * 0.12, h * 0.25), (w * 0.44, h * 0.5), (w * 0.12, h * 0.75), (w * 0.1, h))
+        right = curve((w * 0.9, 0), (w * 0.88, h * 0.25), (w * 0.56, h * 0.5), (w * 0.88, h * 0.75), (w * 0.9, h))
+        return [top, bottom, left, right]
+    plain = glass(2.0, 3.2)
+    # Sand in the top, a thread of it falling, a heap below.
+    level = curve((0.36, 0.9), (1.0, 1.0), (1.64, 0.9))
+    thread = line((1.0, 1.6), (1.0, 2.75))
+    heap = curve((0.42, 3.2), (1.0, 2.7), (1.58, 3.2))
+    running = glass(2.0, 3.2) + [level, thread, heap]
+    # Two triangles, point to point: the simplest one there is.
+    simple = [line((0, 0), (2.0, 0), (1.0, 1.6), closed=True), line((0, 3.2), (2.0, 3.2), (1.0, 1.6), closed=True)]
+    return [plain, running, simple]
+
+
+def heartbeat():
+    # One beat in four drawings: at rest, swelling, at its fullest, falling back. Each has the same four
+    # corner marks round it, which are not to be traced: they keep the hearts the right size against
+    # each other when one is laid in the square.
+    def frame(width):
+        corners = [
+            line((0, 0.3), (0, 0), (0.3, 0)), line((3.7, 0), (4, 0), (4, 0.3)),
+            line((4, 3.7), (4, 4), (3.7, 4)), line((0.3, 4), (0, 4), (0, 3.7)),
+        ]
+        return [heart(2.0, 2.0, width)] + corners
+    return [frame(2.6), frame(3.0), frame(3.5), frame(2.8)]
+
+
+def clock():
+    ring = circle(2.0, 2.0, 2.0)
+    def tick(hour, inner, outer=1.85):
+        a = math.radians(hour * 30 - 90)
+        return line((2.0 + inner * math.cos(a), 2.0 + inner * math.sin(a)), (2.0 + outer * math.cos(a), 2.0 + outer * math.sin(a)))
+    # No hands: they are drawn by themselves, and P.S. turns them.
+    plain = [ring] + [tick(h, 1.5 if h % 3 == 0 else 1.68) for h in range(12)]
+    quarters = [ring] + [tick(h, 1.45) for h in (0, 3, 6, 9)]
+    # An alarm clock: two bells and two feet.
+    alarm = plain + [arc(0.75, 0.35, 0.5, 0.5, 150, 330, 6), arc(3.25, 0.35, 0.5, 0.5, 210, 390, 6),
+                     line((0.9, 3.75), (0.5, 4.3)), line((3.1, 3.75), (3.5, 4.3))]
+    return [plain, quarters, alarm]
+
+
+def clock_hand(length, width):
+    # Pointing straight up, its foot where the middle of the clock will be.
+    stick = [line((width / 2, length), (width / 2, 0))]
+    arrow = [line((width / 2, length), (width / 2, 0)), line((0, width * 0.9), (width / 2, 0), (width, width * 0.9))]
+    spade = [line((width / 2, length), (width / 2, length * 0.45)),
+             line((width / 2, length * 0.45), (0, length * 0.3), (width / 2, 0), (width, length * 0.3), closed=True)]
+    return [stick, arrow, spade]
+
+
+def clock_hour():
+    return clock_hand(2.0, 0.6)
+
+
+def clock_minute():
+    return clock_hand(3.2, 0.45)
+
+
+def compass():
+    ring = circle(2.0, 2.0, 2.0)
+    def tick(degrees, inner, outer=1.85):
+        a = math.radians(degrees - 90)
+        return line((2.0 + inner * math.cos(a), 2.0 + inner * math.sin(a)), (2.0 + outer * math.cos(a), 2.0 + outer * math.sin(a)))
+    # An N at the top, so that north is somewhere. No needle: it is drawn by itself, and P.S. turns it.
+    north = line((1.8, 0.85), (1.8, 0.35), (2.2, 0.85), (2.2, 0.35))
+    plain = [ring, north] + [tick(d, 1.55) for d in (90, 180, 270)]
+    fine = [ring, circle(2.0, 2.0, 1.7), north] + [tick(d, 1.5 if d % 90 == 0 else 1.62, 1.7) for d in range(45, 360, 45)]
+    # A pocket compass: a ring to hang it by.
+    pocket = plain + [circle(2.0, -0.3, 0.3)]
+    return [plain, fine, pocket]
+
+
+def compass_needle():
+    # Pointing straight up: the top end is north. Its middle is where it turns.
+    diamond = [line((0.35, 0), (0.7, 2.0), (0.35, 4.0), (0, 2.0), closed=True), line((0, 2.0), (0.7, 2.0))]
+    arrow = [line((0.35, 4.0), (0.35, 0)), line((0, 0.6), (0.35, 0), (0.7, 0.6)), circle(0.35, 2.0, 0.12)]
+    # The north half hatched, the way a needle is half red.
+    hatched = diamond + [line((0.2, 1.0), (0.5, 1.0)), line((0.1, 1.5), (0.6, 1.5))]
+    return [diamond, arrow, hatched]
+
+
+
 GUIDES = [
     ("envelope-sealed", envelope_sealed),
     ("envelope-open", envelope_open),
@@ -483,6 +588,14 @@ GUIDES = [
     ("candle", candle),
     ("candle-flame", candle_flame),
     ("seashell", seashell),
+    ("snow-globe", snow_globe),
+    ("hourglass", hourglass),
+    ("heartbeat", heartbeat),
+    ("clock", clock),
+    ("clock-hour", clock_hour),
+    ("clock-minute", clock_minute),
+    ("compass", compass),
+    ("compass-needle", compass_needle),
     ("doodle", doodle),
     ("status-signal", status_signal),
     ("status-wifi", status_wifi),
