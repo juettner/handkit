@@ -5,7 +5,7 @@
 //
 //  At the top, how far along the hand is and what to do next. Under that,
 //  every character in a box: your drawing of it if there is one, the typed
-//  character in pale grey if not. Tapping a box opens the drawing page at
+//  character in pale gray if not. Tapping a box opens the drawing page at
 //  that character. Last, the signature.
 //
 //  The grid is `LazyVGrid` with an "adaptive" column: as many boxes to a row

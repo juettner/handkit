@@ -11,7 +11,7 @@
 //          GlyphView(envelope, Modifier.size(44.dp))
 //      }
 //
-//  The drawing keeps its proportions, is centred, and keeps the colours its
+//  The drawing keeps its proportions, is centered, and keeps the colors its
 //  strokes were drawn in. The line is as thick, against the drawing, as the
 //  pen was on the ruled square, so a picture shown small has a fine line and
 //  one shown large a bold one, as if the paper had been scaled. A stroke
@@ -50,14 +50,14 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.max
 import kotlin.math.min
 
-/** A drawing moved and scaled to sit centred in a space, and how thick a medium line is at that scale. */
+/** A drawing moved and scaled to sit centered in a space, and how thick a medium line is at that scale. */
 class Fitted(val strokes: List<List<Point>>, val line: Double)
 
 /**
- * The drawing's strokes moved and scaled to sit centred in a space `width`
+ * The drawing's strokes moved and scaled to sit centered in a space `width`
  * by `height`, and how thick a medium line is at that scale (a stroke drawn
  * finer or bolder multiplies it by `glyph.widthOf`). Null for a drawing with
- * no points. The strokes keep their numbers, so the colour and the width of
+ * no points. The strokes keep their numbers, so the color and the width of
  * each can still be looked up.
  */
 fun fit(glyph: Glyph, width: Double, height: Double): Fitted? {

@@ -47,19 +47,19 @@ struct DemoView: View {
 
     /// Pictures kept in the hand beside the letters, in the order the drawing
     /// page lists them. P.S. shows the first two as its envelopes, "drawer"
-    /// at the bottom of its reader's page, "map" lying in that drawer, "again"
-    /// at the top left of that page, "heart"
+    /// at the bottom of its reader's page, "map" lying in that drawer, "mixtape"
+    /// beside the map once there is one, "again" at the top left of that page, "heart"
     /// wherever its drawn map marks a place (the one in its widgets),
     /// "flashlight" in the middle of the dark page of a note read under the
     /// covers, "candle" and "candle-flame" the same way for a note read by
     /// candlelight, "seashell" on a note that came with the writer's voice,
     /// and the last three in the strip at the top of its reader's page.
-    static let pictures = ["envelope-sealed", "envelope-open", "drawer", "map", "again", "heart", "flashlight", "candle", "candle-flame", "seashell", "doodle", "status-signal", "status-wifi", "status-battery"]
+    static let pictures = ["envelope-sealed", "envelope-open", "drawer", "map", "mixtape", "again", "heart", "flashlight", "candle", "candle-flame", "seashell", "doodle", "status-signal", "status-wifi", "status-battery"]
     /// What the drawing page calls the ones whose names would read oddly.
     static let labels = ["candle-flame": "flame", "status-signal": "signal", "status-wifi": "wifi", "status-battery": "battery"]
     /// The pictures P.S. only ever shows small, at these sizes in points, so
     /// the drawing page gives each a box of that shape to fill and shows what
-    /// is kept at its real size: the drawer, the map and the arrow for "again"
+    /// is kept at its real size: the drawer, the map, the mixtape and the arrow for "again"
     /// on its reader's page (Pinned.swift there), a heart on its drawn map (DrawnMap.swift
     /// in its widgets), the flashlight, the candle and its
     /// flame on a dark page (Reveals.swift), and the three in the strip at the top of its reader's
@@ -67,6 +67,7 @@ struct DemoView: View {
     static let sizes = [
         "drawer": CGSize(width: 44, height: 44),
         "map": CGSize(width: 44, height: 44),
+        "mixtape": CGSize(width: 44, height: 44),
         "again": CGSize(width: 26, height: 26),
         "heart": CGSize(width: 26, height: 24),
         "flashlight": CGSize(width: 44, height: 44),
@@ -81,7 +82,8 @@ struct DemoView: View {
     static let hints = [
         "drawer": "The drawer: where every note that is not on the page is kept. P.S. puts it at the bottom of the reader's page once the paper is tapped, by itself, and a tap or a pull upward slides the drawer up. Only the first one you keep is used.",
         "map": "The map: everywhere a note has found the reader. P.S. lays it in the drawer, small, with \"the map\" written beside it. Only the first one you keep is used.",
-        "again": "Again: an arrow that comes round on itself. P.S. puts it at the top left of the reader's page once the paper is tapped, and a tap on it has the note arrive once more, from the start. Draw it in plain ink: P.S. shows it in a quiet grey. Only the first one you keep is used.",
+        "mixtape": "The mixtape: the songs the writer sent, on one tape. P.S. lays it in the reader's drawer beside the map, small, once songs on six different cassettes have turned up. A cassette, seen from the front. Only the first one you keep is used.",
+        "again": "Again: an arrow that comes round on itself. P.S. puts it at the top left of the reader's page once the paper is tapped, and a tap on it has the note arrive once more, from the start. Draw it in plain ink: P.S. shows it in a quiet gray. Only the first one you keep is used.",
         "heart": "A heart. P.S. marks a place with one on the reader's drawn map, the one a phone's widgets and a car's screen show: small and pale where a note has found them, larger and red where one is waiting. Draw it in plain ink: P.S. colors it. Keep three or four: the map takes turns between them, so no two places are marked quite alike.",
         "candle": "The candle, not burning: the wax and its wick, and no flame. For a note read by candlelight, the reader's whole screen is black with only this in the middle of it, until they tap to light it. Draw it in plain ink: P.S. shows it pale in the dark, and in ink once the page is lit. Only the first one you keep is used.",
         "candle-flame": "The flame, by itself. P.S. puts it on top of the candle when it is lit, with its foot on the wick, and lets it waver. Fill the box. In plain ink it is shown amber; give it a color of its own to keep that. Only the first one you keep is used.",
@@ -199,6 +201,32 @@ struct DemoView: View {
                 [3.05, 0.75, 2.65, 1.15],
                 [0.45, 0.95, 0.75, 0.55, 0.75, 0.55, 1.05, 0.95],
             ], advance: 3.4),
+        ],
+        "mixtape": [
+            Glyph(strokes: [
+                [3.2, 0, 3.28, 0.02, 3.34, 0.08, 3.36, 0.16, 3.36, 2.02, 3.34, 2.1, 3.28, 2.16, 3.2, 2.18, 0.16, 2.18, 0.08, 2.16, 0.02, 2.1, 0, 2.02, 0, 0.16, 0.02, 0.08, 0.08, 0.02, 0.16, 0, 3.2, 0],
+                [0.36, 0.3, 3, 0.3, 3, 0.3, 3, 1.34, 3, 1.34, 0.36, 1.34, 0.36, 1.34, 0.36, 0.3],
+                [1.22, 0.98, 1.19, 1.08, 1.12, 1.15, 1.02, 1.18, 0.92, 1.15, 0.85, 1.08, 0.82, 0.98, 0.85, 0.88, 0.92, 0.81, 1.02, 0.78, 1.12, 0.81, 1.19, 0.88, 1.22, 0.98],
+                [2.54, 0.98, 2.51, 1.08, 2.44, 1.15, 2.34, 1.18, 2.24, 1.15, 2.17, 1.08, 2.14, 0.98, 2.17, 0.88, 2.24, 0.81, 2.34, 0.78, 2.44, 0.81, 2.51, 0.88, 2.54, 0.98],
+                [0.62, 2.18, 0.8, 1.66, 0.8, 1.66, 2.56, 1.66, 2.56, 1.66, 2.74, 2.18],
+            ], advance: 3.36),
+            Glyph(strokes: [
+                [3.2, 0, 3.28, 0.02, 3.34, 0.08, 3.36, 0.16, 3.36, 2.02, 3.34, 2.1, 3.28, 2.16, 3.2, 2.18, 0.16, 2.18, 0.08, 2.16, 0.02, 2.1, 0, 2.02, 0, 0.16, 0.02, 0.08, 0.08, 0.02, 0.16, 0, 3.2, 0],
+                [0.36, 0.3, 3, 0.3, 3, 0.3, 3, 1.34, 3, 1.34, 0.36, 1.34, 0.36, 1.34, 0.36, 0.3],
+                [0.6, 0.56, 2.3, 0.56],
+                [1.22, 0.98, 1.19, 1.08, 1.12, 1.15, 1.02, 1.18, 0.92, 1.15, 0.85, 1.08, 0.82, 0.98, 0.85, 0.88, 0.92, 0.81, 1.02, 0.78, 1.12, 0.81, 1.19, 0.88, 1.22, 0.98],
+                [2.54, 0.98, 2.51, 1.08, 2.44, 1.15, 2.34, 1.18, 2.24, 1.15, 2.17, 1.08, 2.14, 0.98, 2.17, 0.88, 2.24, 0.81, 2.34, 0.78, 2.44, 0.81, 2.51, 0.88, 2.54, 0.98],
+                [1.68, 1.24, 1.67, 1.22, 1.64, 1.17, 1.57, 1.11, 1.5, 1.04, 1.47, 0.96, 1.5, 0.89, 1.57, 0.86, 1.64, 0.88, 1.67, 0.92, 1.68, 0.95, 1.68, 0.95, 1.69, 0.92, 1.72, 0.88, 1.79, 0.86, 1.86, 0.89, 1.89, 0.96, 1.86, 1.04, 1.79, 1.11, 1.72, 1.17, 1.69, 1.22, 1.68, 1.24],
+                [0.62, 2.18, 0.8, 1.66, 0.8, 1.66, 2.56, 1.66, 2.56, 1.66, 2.74, 2.18],
+            ], advance: 3.36),
+            Glyph(strokes: [
+                [3.2, 0, 3.28, 0.02, 3.34, 0.08, 3.36, 0.16, 3.36, 2.02, 3.34, 2.1, 3.28, 2.16, 3.2, 2.18, 0.16, 2.18, 0.08, 2.16, 0.02, 2.1, 0, 2.02, 0, 0.16, 0.02, 0.08, 0.08, 0.02, 0.16, 0, 3.2, 0],
+                [0.36, 0.3, 3, 0.3, 3, 0.3, 3, 1.34, 3, 1.34, 0.36, 1.34, 0.36, 1.34, 0.36, 0.3],
+                [1.22, 0.98, 1.19, 1.08, 1.12, 1.15, 1.02, 1.18, 0.92, 1.15, 0.85, 1.08, 0.82, 0.98, 0.85, 0.88, 0.92, 0.81, 1.02, 0.78, 1.12, 0.81, 1.19, 0.88, 1.22, 0.98],
+                [2.54, 0.98, 2.51, 1.08, 2.44, 1.15, 2.34, 1.18, 2.24, 1.15, 2.17, 1.08, 2.14, 0.98, 2.17, 0.88, 2.24, 0.81, 2.34, 0.78, 2.44, 0.81, 2.51, 0.88, 2.54, 0.98],
+                [1.36, 0.82, 2, 0.82, 2, 0.82, 2, 1.14, 2, 1.14, 1.36, 1.14, 1.36, 1.14, 1.36, 0.82],
+                [0.62, 2.18, 0.8, 1.66, 0.8, 1.66, 2.56, 1.66, 2.56, 1.66, 2.74, 2.18],
+            ], advance: 3.36),
         ],
         "again": [
             Glyph(strokes: [

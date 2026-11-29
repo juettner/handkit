@@ -128,7 +128,7 @@ import kotlin.math.pow
 /**
  * @param size the type size a typed line of the same height would have. `dp`
  *   is Android's point: a length that is the same on every screen.
- * @param ink the colour of ordinary ink. Strokes drawn in a colour of their own keep it.
+ * @param ink the color of ordinary ink. Strokes drawn in a color of their own keep it.
  * @param speed letters per second, on average. Zero or less writes nothing: the line is just there.
  * @param haptics tick as each word starts.
  * @param playful allows the rare drawings and the scribbles. Off for lines that should stay plain.

@@ -108,7 +108,7 @@ struct Mark {
     /// The stroke's darkness once dry. 1 is full ink.
     let ink: Double
     let width: CGFloat
-    /// The colour the stroke was drawn in, or nil for ordinary ink.
+    /// The color the stroke was drawn in, or nil for ordinary ink.
     let color: Color?
 }
 

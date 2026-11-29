@@ -1,12 +1,12 @@
 //
 //  HandStyle.swift
 //
-//  The few colours and the one typeface the drawing page (HandEditor) uses,
+//  The few colors and the one typeface the drawing page (HandEditor) uses,
 //  so it can look like the app it is in. The pen itself needs only an ink
-//  colour, which `Handwriting` takes directly.
+//  color, which `Handwriting` takes directly.
 //
 //  `journal` is the look these came from: white paper, near-black ink, warm
-//  greys. Pass your own to change any of it:
+//  grays. Pass your own to change any of it:
 //
 //      var style = HandStyle.journal
 //      style.font = { .custom("SpecialElite-Regular", size: $0) }
@@ -28,14 +28,14 @@ public struct HandStyle {
     public var faint: Color
     /// The lightest ruled lines.
     public var rule: Color
-    /// The border of the square, and the pale neighbouring letters.
+    /// The border of the square, and the pale neighboring letters.
     public var edge: Color
-    /// Where the colour picker starts: a heart's red.
+    /// Where the color picker starts: a heart's red.
     public var heart: Color
     /// The typeface for the page's own words, at a size in points.
     public var font: (CGFloat) -> Font
 
-    // The colours are spelled out as red, green and blue because a default
+    // The colors are spelled out as red, green and blue because a default
     // value in a public initializer may only use things that are public too.
     public init(
         paper: Color = Color(red: 255 / 255, green: 255 / 255, blue: 255 / 255),

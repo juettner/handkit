@@ -40,7 +40,7 @@
 //
 //      { "glyphs": { "a": [ { "strokes": [[x0, y0, x1, y1, ...]], "advance": 0.8 } ] } }
 //
-//  A stroke can also carry its own colour and its own thickness ("colors"
+//  A stroke can also carry its own color and its own thickness ("colors"
 //  and "widths", one entry per stroke). Both are left out of the file when
 //  the drawing is all ordinary ink in the usual line.
 //
@@ -85,7 +85,7 @@ data class Glyph(
      */
     val occasional: Boolean? = null,
     /**
-     * The colour of each stroke as 0xRRGGBB, in the same order as `strokes`,
+     * The color of each stroke as 0xRRGGBB, in the same order as `strokes`,
      * with -1 for ordinary ink. Left out when the whole drawing is in ink.
      */
     val colors: List<Int>? = null,
@@ -120,7 +120,7 @@ data class Glyph(
         occasional = if (frequency == Frequency.OCCASIONAL) true else null,
     )
 
-    /** The colour a stroke was drawn in as 0xRRGGBB, or null for ordinary ink. */
+    /** The color a stroke was drawn in as 0xRRGGBB, or null for ordinary ink. */
     fun colorOf(stroke: Int): Int? {
         val color = colors?.getOrNull(stroke) ?: return null
         return if (color >= 0) color else null

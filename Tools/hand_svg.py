@@ -38,7 +38,7 @@ What is kept from the pen (Written.swift, followed line for line):
     included (--plain turns those off, --seed picks differently);
   - the small differences in how each letter is put down, and each letter's
     own shade and thickness of ink;
-  - a stroke's own colour and its own line, if it was drawn with one;
+  - a stroke's own color and its own line, if it was drawn with one;
   - crossing out: "you looked ~~nice~~ incredible";
   - the rhythm: longer strokes take longer, the pen lifts between strokes
     and words and rests after a full stop; and the ink drying behind the nib.
@@ -286,7 +286,7 @@ def write(text, glyphs, pen, x_height, width, letters_per_second, playful, seed,
     broken = False
     marks: list[Mark] = []
     missing: list[str] = []
-    # How far the ink runs on each row, for centring.
+    # How far the ink runs on each row, for centering.
     row_widths: dict[int, float] = {}
     # The words crossed out and not yet struck through: [from, to, baseline, row].
     to_strike: list[list] = []
@@ -589,7 +589,7 @@ def main() -> int:
     parser.add_argument("--size", type=float, default=30, help="the type size a typed line of the same height would have (default: 30)")
     parser.add_argument("--width", type=float, default=math.inf, help="break lines at this width, in the same units as --size (default: only at \\n)")
     parser.add_argument("--center", action="store_true", help="put each line in the middle, not at the left")
-    parser.add_argument("--ink", default=INK, help=f"the colour of ordinary ink, as RRGGBB (default: {INK})")
+    parser.add_argument("--ink", default=INK, help=f"the color of ordinary ink, as RRGGBB (default: {INK})")
     parser.add_argument("--speed", type=float, default=pen["lettersPerSecond"], help="letters per second; 0 for a line already written (default: %(default)s)")
     parser.add_argument("--delay", type=float, default=0.3, help="seconds before the pen starts (default: %(default)s)")
     parser.add_argument("--dry", type=float, default=pen["dryTime"], help="seconds the ink stays wet (default: %(default)s)")
