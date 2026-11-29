@@ -16,8 +16,9 @@ import SwiftUI
 
 enum Pictures {
     /// Pictures kept in the hand beside the letters, in the order the drawing
-    /// page lists them. P.S. shows the first two as its envelopes, "drawer",
-    /// "map" and "mixtape" pinned at the left of its reader's row of envelopes, "heart"
+    /// page lists them. P.S. shows the first two as its envelopes, "drawer"
+    /// and "map" pinned at the left of its reader's row of envelopes, "mixtape"
+    /// lying in its reader's drawer once there is one, "heart"
     /// wherever its drawn map marks a place (the one in its widgets),
     /// "flashlight" in the middle of the dark page of a note read under the
     /// covers, "candle" and "candle-flame" the same way for a note read by
@@ -28,8 +29,8 @@ enum Pictures {
     static let labels = ["candle-flame": "flame", "status-signal": "signal", "status-wifi": "wifi", "status-battery": "battery"]
     /// The pictures P.S. only ever shows small, at these sizes in points, so
     /// the drawing page gives each a box of that shape to fill and shows what
-    /// is kept at its real size: the drawer, the map and the mixtape in its reader's row of
-    /// envelopes (Pinned.swift there), a heart on its drawn map (DrawnMap.swift
+    /// is kept at its real size: the drawer and the map in its reader's row of
+    /// envelopes (Pinned.swift there), the mixtape in its reader's drawer (the same file), a heart on its drawn map (DrawnMap.swift
     /// in its widgets), the flashlight, the candle and its
     /// flame on a dark page (Reveals.swift), and the three in the strip at the top of its reader's
     /// page (HandStatusBar.swift).
@@ -50,7 +51,7 @@ enum Pictures {
     static let hints = [
         "drawer": "The drawer: where the envelopes that cannot be opened yet are kept. P.S. pins it at the lower left of the reader's row of envelopes, with \"drawer\" written under it. Only the first one you keep is used.",
         "map": "The map: everywhere a note has found the reader. P.S. pins it beside the drawer, with \"map\" written under it. Only the first one you keep is used.",
-        "mixtape": "The mixtape: the songs the writer sent, on one tape. P.S. pins it beside the map in the reader's row of envelopes, with \"mixtape\" written under it, once songs on six different cassettes have turned up. A cassette, seen from the front. Only the first one you keep is used.",
+        "mixtape": "The mixtape: the songs the writer sent, on one tape. P.S. lays it in the reader's drawer beside the map, small, once songs on six different cassettes have turned up. A cassette, seen from the front. Only the first one you keep is used.",
         "heart": "A heart. P.S. marks a place with one on the reader's drawn map, the one a phone's widgets and a car's screen show: small and pale where a note has found them, larger and red where one is waiting. Draw it in plain ink: P.S. colors it. Keep three or four: the map takes turns between them, so no two places are marked quite alike.",
         "candle": "The candle, not burning: the wax and its wick, and no flame. For a note read by candlelight, the reader's whole screen is black with only this in the middle of it, until they tap to light it. Draw it in plain ink: P.S. shows it pale in the dark, and in ink once the page is lit. Only the first one you keep is used.",
         "candle-flame": "The flame, by itself. P.S. puts it on top of the candle when it is lit, with its foot on the wick, and lets it waver. Fill the box. In plain ink it is shown amber; give it a color of its own to keep that. Only the first one you keep is used.",
