@@ -98,12 +98,12 @@ number to go up, so an app can release a word for each step taken),
 `onWord` (called as the pen starts each word, so an app can keep time with
 it) and `onDone`.
 
-**Words that fall.** `.falling(count)` on a `Handwriting` has the words drop
-onto the page from above its top edge instead of being written: each to its
-own place, out of order, `count` of them so far. The app raises the number as
-it likes (sand running, steps taken), and `Int.max` lets go of the rest.
-`onDone` is called when the last has landed. See `Falling.swift`. Not in the
-Android library yet.
+**Letters that fall.** `.falling(share)` on a `Handwriting` has the letters
+drop onto the page from above its top edge instead of being written: each to
+its own place, one at a time, out of order. `share` is how much of the line
+has let go so far, from 0 to 1, and the app raises it as it likes (sand
+running, steps taken). `onDone` is called when the last has landed. See
+`Falling.swift`. Not in the Android library yet.
 
 **Crossing out.** Put two tildes on each side of a word, as in
 `"you looked ~~nice~~ incredible"`, and the pen writes it, stops for a
