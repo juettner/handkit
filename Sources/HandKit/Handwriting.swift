@@ -132,45 +132,53 @@ private final class PenClock {
     }
 }
 
-/// What is kept about words that fall (Falling.swift): which word each
-/// stroke belongs to, the order the words let go in, and when each did.
+/// What is kept about letters that fall (Falling.swift): which letter each
+/// stroke belongs to, the order the letters let go in, and when each did.
 /// A class for the reason `PenClock` is one.
 final class Drops {
-    /// For each stroke of the line, the number of the word it is part of.
-    private(set) var wordOf: [Int] = []
-    /// For each word, its turn: 0 for the first to let go.
+    /// For each stroke of the line, the number of the letter it is part of.
+    private(set) var letterOf: [Int] = []
+    /// For each letter, its turn: 0 for the first to let go.
     private(set) var turn: [Int] = []
     /// When each turn let go, in order.
     private(set) var released: [Date] = []
-    /// True once the last word has landed.
+    /// True once the last letter has landed.
     var landed = false
     private var key = ""
+
+    /// The pen lifts for 0.3 of a beat between two strokes of one letter (the bar of a "t") and for 0.45 or more
+    /// before the next letter (Written.swift). So a lift longer than this is the start of another letter.
+    private static let lift = 0.375
 
     func reset() {
         released = []
         landed = false
     }
 
-    /// Works out `wordOf` and `turn` for a line, once: they do not change from frame to frame.
+    /// Works out `letterOf` and `turn` for a line, once: they do not change from frame to frame.
     func plan(for written: Written, seed: Int) {
-        let starts = written.wordStarts
-        let planned = "\(written.marks.count)|\(starts.count)|\(seed)"
+        let strokes = written.laid
+        let planned = "\(strokes.count)|\(written.beats)|\(seed)"
         guard planned != key else { return }
         key = planned
-        // The strokes are in the order they were made, so the word a stroke is in never comes before the last one's.
-        var word = 0
-        wordOf = written.marks.map { mark in
-            while word + 1 < starts.count, mark.start >= starts[word + 1] - 0.000_001 { word += 1 }
-            return word
+        // The strokes are in the order they were made. A line that was kept has no record of where one letter
+        // ends and the next begins, but the pen's clock does: it is read off the pauses.
+        var letter = -1
+        var ended = -Double.infinity
+        letterOf = strokes.map { stroke in
+            if stroke.start - ended > Drops.lift { letter += 1 }
+            ended = stroke.start + stroke.beats
+            return max(0, letter)
         }
-        // The words shuffled, the same way every time for the same line: each is given a number that looks
+        let count = letter + 1
+        // The letters shuffled, the same way every time for the same line: each is given a number that looks
         // random, and they go in the order of those numbers.
-        let shuffled = starts.indices.sorted { Drops.scatter($0, seed) < Drops.scatter($1, seed) }
-        turn = Array(repeating: 0, count: starts.count)
+        let shuffled = (0..<max(0, count)).sorted { Drops.scatter($0, seed) < Drops.scatter($1, seed) }
+        turn = Array(repeating: 0, count: max(0, count))
         for (place, index) in shuffled.enumerated() { turn[index] = place }
     }
 
-    /// Lets go of words until `count` have. Several let go at the same moment follow one another closely, not all at once.
+    /// Lets go of letters until `count` have. Several let go at the same moment follow one another closely, not all at once.
     func release(_ count: Int, at now: Date) {
         while released.count < count {
             let after = released.last.map { $0.addingTimeInterval(Pen.fallApart) } ?? now
@@ -178,8 +186,8 @@ final class Drops {
         }
     }
 
-    private static func scatter(_ word: Int, _ seed: Int) -> Double {
-        let x = sin(Double(word) * 12.9898 + Double(seed) * 78.233 + 4.1) * 43758.5453
+    private static func scatter(_ letter: Int, _ seed: Int) -> Double {
+        let x = sin(Double(letter) * 12.9898 + Double(seed) * 78.233 + 4.1) * 43758.5453
         return x - x.rounded(.down)
     }
 }
@@ -243,8 +251,8 @@ public struct Handwriting: View {
     @State private var skipped = false
     @State private var cache = WrittenCache()
     @State private var hold = PenClock()
-    /// For words that fall onto the page (Falling.swift): how many may have let go so far, or nil for a pen that writes.
-    var fallen: Int? = nil
+    /// For letters that fall onto the page (Falling.swift): the share of them that may have let go so far, 0 to 1, or nil for a pen that writes.
+    var fallen: Double? = nil
     @State private var drops = Drops()
 
     public init(
@@ -335,13 +343,13 @@ public struct Handwriting: View {
                     let width = canvasSize.width - 2 * bleed
                     graphics.translateBy(x: bleed, y: bleed)
                     let line = written(for: width)
-                    // Words that fall are not written: each is simply there, on its way down or landed (Falling.swift).
+                    // Letters that fall are not written: each is simply there, on its way down or landed (Falling.swift).
                     if let fallen, !still {
                         if mirrored {
                             graphics.translateBy(x: width, y: 0)
                             graphics.scaleBy(x: -1, y: 1)
                         }
-                        drawFalling(line, count: fallen, now: context.date, in: &graphics)
+                        drawFalling(line, share: fallen, now: context.date, in: &graphics)
                         return
                     }
                     let elapsed: TimeInterval
@@ -370,7 +378,7 @@ public struct Handwriting: View {
             }
         }
         .contentShape(Rectangle())
-        // A held pen is not hurried by a tap: the app holding it decides when it may write. Nor are words that fall.
+        // A held pen is not hurried by a tap: the app holding it decides when it may write. Nor are letters that fall.
         .onTapGesture { if words == nil && fallen == nil { finishNow() } }
         .task(id: text) { await write() }
         // The strokes mean nothing to VoiceOver; the words do (without the marks that cross some of them out).
@@ -545,9 +553,9 @@ public struct Handwriting: View {
         }
     }
 
-    /// Waiting for words that fall (Falling.swift). There is no clock to
-    /// sleep by: when the next word lets go is the app's to say. So this
-    /// looks ten times a second for the last word to have landed, says the
+    /// Waiting for letters that fall (Falling.swift). There is no clock to
+    /// sleep by: when the next letter lets go is the app's to say. So this
+    /// looks ten times a second for the last letter to have landed, says the
     /// line is done, and stops the redrawing.
     private func fall() async {
         drops.reset()
@@ -561,20 +569,22 @@ public struct Handwriting: View {
         still = true
     }
 
-    /// Draws the line with each word where it is on its way down. See Falling.swift.
-    private func drawFalling(_ written: Written, count: Int, now: Date, in graphics: inout GraphicsContext) {
-        let total = written.wordStarts.count
+    /// Draws the line with each letter where it is on its way down. See Falling.swift.
+    private func drawFalling(_ written: Written, share: Double, now: Date, in graphics: inout GraphicsContext) {
+        drops.plan(for: written, seed: seed)
+        let total = drops.turn.count
         guard total > 0 else {
             drops.landed = true
             return
         }
-        drops.plan(for: written, seed: seed)
-        drops.release(min(max(0, count), total), at: now)
-        // How far above its place a word starts: a little more than the whole line is tall, so every word comes in over the top edge.
+        // All of them once the share is as good as 1: a share a hair short must not leave the last letter up there.
+        let count = share >= 0.999 ? total : Int((max(0, share) * Double(total)).rounded(.down))
+        drops.release(count, at: now)
+        // How far above its place a letter starts: a little more than the whole line is tall, so every one comes in over the top edge.
         let height = written.size.height + xHeight * 4
         for (index, mark) in written.marks.enumerated() {
-            let word = drops.wordOf[index]
-            let turn = drops.turn[word]
+            let letter = drops.letterOf[index]
+            let turn = drops.turn[letter]
             guard turn < drops.released.count else { continue }
             let age = now.timeIntervalSince(drops.released[turn])
             if age <= 0 { continue }
@@ -583,7 +593,7 @@ public struct Handwriting: View {
             let down = progress < Pen.fallLanding
                 ? pow(progress / Pen.fallLanding, 2)
                 : 1 - Pen.fallBounce * sin((progress - Pen.fallLanding) / (1 - Pen.fallLanding) * .pi)
-            let luck = Double((word &* 2_654_435_761) % 97) / 97
+            let luck = Double((letter &* 2_654_435_761) % 97) / 97
             let dx = xHeight * Pen.fallDrift * CGFloat((luck - 0.5) * 2 * (1 - min(1, down)))
             let dy = -height * CGFloat(1 - down)
             graphics.stroke(
