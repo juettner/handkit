@@ -88,6 +88,17 @@ public enum Pen {
     public static let runTime: TimeInterval = 5
     /// Ink read in the sun has faded: how much of its darkness is left once it is dry.
     public static let sunFade: Double = 0.5
+
+    /// Words that fall (Falling.swift): seconds a word takes to come down and settle,
+    public static let fallTime: TimeInterval = 0.9
+    /// the share of that after which it has landed and only bounces,
+    public static let fallLanding: Double = 0.72
+    /// how far it bounces back up, as a share of the fall (very little),
+    public static let fallBounce: Double = 0.012
+    /// how far to one side it starts, in x-heights,
+    public static let fallDrift: CGFloat = 1.6
+    /// and the least time between two words letting go, in seconds.
+    public static let fallApart: TimeInterval = 0.04
 }
 
 /// What the weather has done to the ink.
