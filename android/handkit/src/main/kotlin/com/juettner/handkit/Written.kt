@@ -88,6 +88,21 @@ object Pen {
     const val runTime: Double = 5.0
     /** Ink read in the sun has faded: how much of its darkness is left once it is dry. */
     const val sunFade: Double = 0.5
+
+    /**
+     * Words that fall (Falling.swift). Nothing on Android uses these yet: the words only fall on the
+     * iPhone so far. They are kept here so the two pens stay the same, and are ready when Android's fall too.
+     * Seconds a word takes to come down and settle,
+     */
+    const val fallTime: Double = 0.9
+    /** the share of that after which it has landed and only bounces, */
+    const val fallLanding: Double = 0.72
+    /** how far it bounces back up, as a share of the fall (very little), */
+    const val fallBounce: Double = 0.012
+    /** how far to one side it starts, in x-heights, */
+    const val fallDrift: Double = 1.6
+    /** and the least time between two words letting go, in seconds. */
+    const val fallApart: Double = 0.04
 }
 
 /** What the weather has done to the ink. `word` is how it is written down when it is kept. */

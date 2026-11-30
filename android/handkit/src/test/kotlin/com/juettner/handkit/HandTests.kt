@@ -499,6 +499,8 @@ class HandTests {
             "wetSpread" to Pen.wetSpread, "strikeHeight" to Pen.strikeHeight, "signatureCare" to Pen.signatureCare,
             "signatureGap" to Pen.signatureGap,
             "runLength" to Pen.runLength, "runTime" to Pen.runTime, "sunFade" to Pen.sunFade,
+            "fallTime" to Pen.fallTime, "fallLanding" to Pen.fallLanding, "fallBounce" to Pen.fallBounce,
+            "fallDrift" to Pen.fallDrift, "fallApart" to Pen.fallApart,
         )
         assertEquals(declared, kotlin)
     }
