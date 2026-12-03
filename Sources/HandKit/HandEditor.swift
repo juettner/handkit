@@ -78,6 +78,13 @@
 //  over it, leave parts out, add your own. Only your ink is kept. Tap it
 //  again and the square is bare.
 //
+//  Letters can be traced too. Give the page a hand of outlines (`trace`,
+//  made from a font by Tools/font_trace.py) and each letter lies in the
+//  square, filled in pale, sitting on the baseline at the size the pen
+//  writes: draw down the middle of it, in the order and the direction you
+//  would write it. Only your ink is kept, so what comes out is still a hand
+//  and not a font. "hide it" under the square takes the pale letter away.
+//
 //  The row along the top jumps to anything: "scribble", then every letter.
 //
 //  The order puts first what ordinary sentences use most: small letters, then
@@ -180,6 +187,8 @@ public struct HandEditor: View {
     private let hints: [String: String]
     /// Pictures of a picture: a few ways to draw it, to pick from and trace, by its name.
     private let references: [String: [Glyph]]
+    /// Outlines of letters, to lie pale in the square and be traced over, if the app gave any.
+    private let trace: Hand?
     /// Whether the page asks for the app's icon.
     private let asksForIcon: Bool
     /// Whether the page has the tools of somebody building an app with the hand.
@@ -214,6 +223,8 @@ public struct HandEditor: View {
     @State private var picked: Int? = nil
     /// Which of the app's ways to draw this picture lies in the square to be traced, if any.
     @State private var tracing: Int? = nil
+    /// Whether the pale letter to trace is in the square. On until "hide it".
+    @State private var showsTrace = true
     /// What is typed on the "a drawing, by name" line.
     @State private var naming = ""
     @State private var fileNote: String? = nil
@@ -250,6 +261,11 @@ public struct HandEditor: View {
     ///     lays it in the square, pale, to be traced over; it is never kept,
     ///     only the ink drawn on top of it. Each is a `Glyph`, so it can be a
     ///     drawing from another hand or a few strokes written out in code.
+    ///   - trace: letters to trace, as outlines: a "hand" made from a font by
+    ///     Tools/font_trace.py, whose strokes are each a closed outline in
+    ///     x-heights. The outline of the letter being drawn lies in the square,
+    ///     filled in pale, on the baseline at the size the pen writes. Only the
+    ///     ink drawn over it is kept. Never give such a hand to the pen.
     ///   - icon: whether the page asks for the app's icon: an "app icon" entry
     ///     in the row of pictures, where the square is the icon. Turn it off
     ///     if people using your app can reach this page.
@@ -273,6 +289,7 @@ public struct HandEditor: View {
         sizes: [String: CGSize] = [:],
         hints: [String: String] = [:],
         references: [String: [Glyph]] = [:],
+        trace: Hand? = nil,
         icon: Bool = true,
         tools: Bool = true,
         start: String? = nil,
@@ -283,6 +300,7 @@ public struct HandEditor: View {
         self.sizes = sizes
         self.hints = hints
         self.references = references
+        self.trace = trace
         self.asksForIcon = icon
         self.showsTools = tools
         self.start = start
@@ -339,6 +357,11 @@ public struct HandEditor: View {
     }
     /// The ways to draw the picture being drawn, if the app gave any.
     private var guides: [Glyph] { drawingName.flatMap { references[$0] } ?? [] }
+    /// The outline of the letter being drawn, to trace, if the app gave one. Never for a picture.
+    private var letterOutline: Glyph? {
+        guard !isFreeform else { return nil }
+        return trace?.glyphs[character]?.first
+    }
     /// The one lying in the square to be traced, if one was picked.
     private var traced: Glyph? { tracing.flatMap { guides.indices.contains($0) ? guides[$0] : nil } }
     /// The pictures the app asked for that have no drawing yet, in its order.
@@ -501,6 +524,7 @@ public struct HandEditor: View {
                         pickedLine
                         iconRow
                         referenceRow
+                        traceRow
                         advice
                         joinRow
                         nameRow
@@ -519,6 +543,7 @@ public struct HandEditor: View {
                 moveRow
                 iconRow
                 referenceRow
+                traceRow
                 advice
                 joinRow
                 nameRow
@@ -653,6 +678,23 @@ public struct HandEditor: View {
                 Small(traced == nil
                     ? "To trace: tap one and it lies in the square, pale. Draw over it and add what you like."
                     : "Draw over it, and add what you like. Only your ink is kept. Tap it again to take it away.")
+            }
+            .padding(.top, 12)
+        }
+    }
+
+    /// The pale letter to trace, when the app gave letters to trace: what it
+    /// is for, and a word that takes it away (or brings it back).
+    @ViewBuilder
+    private var traceRow: some View {
+        if letterOutline != nil {
+            HStack(alignment: .firstTextBaseline, spacing: 16) {
+                Small(showsTrace
+                    ? "The pale letter is there to trace. Draw down the middle of it, the way you would write it. Only your ink is kept."
+                    : "The letter to trace is hidden: draw it your own way.")
+                Spacer(minLength: 0)
+                Word(showsTrace ? "hide it" : "show it", tone: .grey, size: TypeSize.small) { showsTrace.toggle() }
+                    .accessibilityLabel(showsTrace ? "Hide the letter to trace" : "Show the letter to trace")
             }
             .padding(.top, 12)
         }
@@ -888,6 +930,22 @@ public struct HandEditor: View {
             let side = geometry.size.width
             Canvas { graphics, size in
                 let s = size.width
+                // A letter to trace, first, so the ruled lines and the ink lie over it: its
+                // outlines filled pale, on the baseline at the pen's size, in
+                // the middle of the square. Even-odd, so the hole in an "o"
+                // stays a hole (font_trace.py merges strokes that cross).
+                if showsTrace, let outline = letterOutline {
+                    let origin = 0.5 - CGFloat(outline.advance) * Ruling.unit / 2
+                    var shape = Path()
+                    for contour in outline.points where contour.count > 2 {
+                        shape.addLines(contour.map {
+                            CGPoint(x: (origin + $0.x * Ruling.unit) * s, y: (Ruling.baseline + $0.y * Ruling.unit) * s)
+                        })
+                        shape.closeSubpath()
+                    }
+                    graphics.fill(shape, with: .color(style.edge), style: FillStyle(eoFill: true))
+                }
+
                 // An icon is not written on lines: its square shows the shape iOS
                 // cuts it to, and a small cross at the middle to center against.
                 let rules: [(y: CGFloat, color: Color, dash: [CGFloat])] = isIcon ? [] : [

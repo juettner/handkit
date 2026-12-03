@@ -10,6 +10,8 @@
 //
 //  With developer tools on there is one more way out: publishing the hand to
 //  a server of your own (Publish.swift). That, too, only happens when asked.
+//  And hands traced over typefaces (TracedHands.swift), each published the
+//  same way under its own name.
 //
 //  Bringing a file in replaces the letters on this device, and so does
 //  starting over, so both ask first.
@@ -84,6 +86,8 @@ struct KeepView: View {
             // Sending the hand to a server an app reads it from: see Publish.swift.
             if developer {
                 PublishPart()
+                // Hands traced over typefaces, each published beside your own (TracedHands.swift).
+                TracedHandsPart()
             }
 
             Part("About") {

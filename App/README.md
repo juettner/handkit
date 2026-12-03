@@ -21,6 +21,7 @@ honest test.)
 | My hand | `HandView.swift` | Every character in a box, drawn or not, with how far along the hand is. Tapping a box opens the drawing page there. The signature is here too. |
 | Keep | `KeepView.swift` | Send the hand as a file, bring one in from another device, start over. "Developer tools" is the switch for everything only an app builder needs. |
 | Publish | `Publish.swift` | With developer tools on, a part of Keep: send the hand to a server that an app reads its handwriting from. See "Publishing a hand" below. |
+| Traced hands | `TracedHands.swift` | With developer tools on, a part of Keep: hands traced letter by letter over a typeface, each kept apart from yours (`caveat.json`, `patrick-hand.json`, `architects-daughter.json`). Today: Caveat (Impallari Type), Patrick Hand (Patrick Wagesreiter) and Architects Daughter (Kimberly Geswein), all under the SIL Open Font License, each license beside its pale letters (`<name>-OFL.txt`, `<name>-outlines.json`, made by `Tools/font_trace.py`). Each is published under its own name. |
 | The drawing page | `HandEditor`, in the library | The same page the library gives any app, without the developer's tools unless the switch is on. |
 | The pictures | `Pictures.swift` | With developer tools on, the drawing page asks for the pictures P.S. shows from the hand (the envelopes, the drawer, the hearts on its map, the candle, the seashell, the snow globe, the hourglass, a heartbeat, the clock and its hands, the compass and its needle, and the rest), one after another, each with its size, a sentence about it and a few ways to draw it, any of which can be laid pale in the square and traced. |
 
@@ -39,7 +40,10 @@ tools on, the Keep page has a "Publish" part with two things to fill in:
   It is kept in the Keychain, on this device only.
 
 "Publish my hand" asks once and then sends the whole hand, as it is at that
-moment, with `PUT <server>/api/hand` and `Authorization: Bearer <key>`. The
+moment, with `PUT <server>/api/hand` and `Authorization: Bearer <key>`.
+Each traced hand (see "Traced hands" above) has a button of its own, and
+goes with `PUT <server>/api/hand?which=<its name>` (`caveat`, say): the
+server keeps it beside yours, and an app chooses between them. The
 server keeps every hand it is sent and never changes one; the one sent last
 is the one new notes are written in, and notes written before keep the hand
 they were written in. Publishing an earlier hand again (bring its file in,
@@ -78,8 +82,9 @@ why a narrow iPad window gets the phone's layout for free.
   Python and runs on a Mac. In the app it would mean doing the same in Swift.
 - **A film of the pen writing.** "Share" sends the finished note as a still
   picture.
-- **More than one hand.** `HandStore(name:)` can keep several; the app has
-  one.
+- **More than one hand of your own.** `HandStore(name:)` can keep several;
+  the app has yours and, with developer tools on, the hands traced over
+  typefaces. Writing on the Write page is always in yours.
 - **A written welcome.** The welcome page writes its line with the pen if the
   app ships a small hand named `welcome.json`, and sets it in type if not.
   To make one from a hand of your own (only the letters of that one line are
