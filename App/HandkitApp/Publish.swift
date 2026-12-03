@@ -14,7 +14,10 @@
 //  will never have: the address of such a server, and its publishing key.
 //
 //    HandPublisher   where the address and the key live, and the one request.
-//    PublishPart   the part of the Keep page that asks for them.
+//    PublishPart   the part of the Keep page that asks for them. There are
+//                  two: one for your hand, and one for the second hand
+//                  traced from a typeface (SecondHand.swift), which is sent
+//                  with `?which=second` so the server keeps the two apart.
 //
 //  The key is a secret, so it goes in the Keychain (the phone's own safe for
 //  passwords) and not in the app's ordinary settings. The address is not a
@@ -39,7 +42,7 @@ enum PublishOutcome: Equatable {
         switch self {
         case .done(let drawings, let isNew):
             return isNew
-                ? "Published: \(drawings) drawings. New notes are written in this hand."
+                ? "Published: \(drawings) drawings. New notes meant for this hand are written in it."
                 : "Published again: this hand had been published before, and is the current one once more."
         case .failed(let why):
             return why
@@ -104,10 +107,12 @@ enum HandPublisher {
     }
 
     /// Sends the hand. The one place in the app where anything leaves the device without a share sheet.
-    static func publish(_ hand: Hand, to typed: String, key: String) async -> PublishOutcome {
-        guard let url = endpoint(for: typed) else { return .failed("That is not an address a hand can be sent to. It looks like ps.example.com.") }
+    /// `which` names a hand other than the first ("second"); nil sends it as the first, as it always was.
+    static func publish(_ hand: Hand, to typed: String, key: String, which: String? = nil) async -> PublishOutcome {
+        guard var url = endpoint(for: typed) else { return .failed("That is not an address a hand can be sent to. It looks like ps.example.com.") }
         guard !key.isEmpty else { return .failed("The publishing key is missing.") }
         guard let body = hand.data(), !hand.isEmpty else { return .failed("There is no hand to publish yet.") }
+        if let which { url.append(queryItems: [URLQueryItem(name: "which", value: which)]) }
 
         var request = URLRequest(url: url)
         request.httpMethod = "PUT"
@@ -164,13 +169,32 @@ enum HandPublisher {
 }
 
 /// The part of the Keep page that publishes. Shown with "developer tools" on.
+/// One for your hand (the defaults), and one for the second hand.
 struct PublishPart: View {
-    @ObservedObject private var hands = HandStore.shared
-    /// The server's address, as typed. An ordinary setting.
+    @ObservedObject private var hands: HandStore
+    /// Which hand the server is told this is: nil for the first, "second" for the second.
+    private let which: String?
+    private let title: String
+    private let button: String
+    /// The server's address, as typed. An ordinary setting, the same for both hands.
     @AppStorage("publishAddress") private var address = ""
-    /// The mark of the hand that was published last from this device, and when.
-    @AppStorage("publishedMark") private var publishedMark = ""
-    @AppStorage("publishedAt") private var publishedAt = 0.0
+    /// The mark of the hand that was published last from this device, and when. One pair for each hand.
+    @AppStorage private var publishedMark: String
+    @AppStorage private var publishedAt: Double
+
+    /// - Parameters:
+    ///   - store: the hand to publish.
+    ///   - which: what the server calls it; nil for the first hand.
+    init(store: HandStore = .shared, which: String? = nil, title: String = "Publish", button: String = "Publish my hand") {
+        _hands = ObservedObject(wrappedValue: store)
+        self.which = which
+        self.title = title
+        self.button = button
+        // The first hand keeps the names these always had, so what was published before is still known.
+        let suffix = which.map { "-\($0)" } ?? ""
+        _publishedMark = AppStorage(wrappedValue: "", "publishedMark" + suffix)
+        _publishedAt = AppStorage(wrappedValue: 0.0, "publishedAt" + suffix)
+    }
 
     @State private var key = ""
     @State private var asking = false
@@ -191,8 +215,10 @@ struct PublishPart: View {
     }
 
     var body: some View {
-        Part("Publish") {
-            Note("Send this hand to a server that an app reads its handwriting from. Nothing is sent as you draw: only when you publish. Every note written after that is in this hand, and notes written before keep the one they had.")
+        Part(title) {
+            Note(which == nil
+                ? "Send this hand to a server that an app reads its handwriting from. Nothing is sent as you draw: only when you publish. Every note written after that is in this hand, and notes written before keep the one they had."
+                : "Send the second hand to the same server, as its second hand. Notes meant for it are written in it from then on; your own hand is not touched.")
             field("Server") {
                 TextField("ps.example.com", text: $address)
                     .textContentType(.URL)
@@ -202,7 +228,7 @@ struct PublishPart: View {
                 SecureField("The server's key", text: $key)
                     .textContentType(.password)
             }
-            Button(sending ? "Publishing..." : "Publish my hand") { asking = true }
+            Button(sending ? "Publishing..." : button) { asking = true }
                 .buttonStyle(PrimaryButton())
                 .disabled(!ready)
                 .opacity(ready ? 1 : 0.45)
@@ -220,7 +246,9 @@ struct PublishPart: View {
             Button("Publish") { send() }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Every new note will be written in it. Notes already written are not changed.")
+            Text(which == nil
+                ? "Every new note will be written in it. Notes already written are not changed."
+                : "New notes meant for the second hand will be written in it. Notes already written are not changed.")
         }
     }
 
@@ -248,7 +276,7 @@ struct PublishPart: View {
         sending = true
         outcome = nil
         Task {
-            let result = await HandPublisher.publish(hand, to: address, key: key)
+            let result = await HandPublisher.publish(hand, to: address, key: key, which: which)
             if case .done = result {
                 publishedMark = HandPublisher.mark(of: hand)
                 publishedAt = Date().timeIntervalSince1970
