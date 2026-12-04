@@ -52,9 +52,13 @@ struct TracedHand: Identifiable {
     }
 
     /// The letters to trace, measured in x-heights. Nil if the file is missing
-    /// from the app, and the page then has nothing to trace.
+    /// from the app, and the page then has nothing to trace. The file is a few
+    /// hundred kilobytes, so it is read the first time it is asked for and kept.
     var outlines: Hand? {
-        Bundle.main.url(forResource: "\(name)-outlines", withExtension: "json").flatMap { Hand(contentsOf: $0) }
+        if let kept = TracedHands.read[name] { return kept }
+        let hand = Bundle.main.url(forResource: "\(name)-outlines", withExtension: "json").flatMap { Hand(contentsOf: $0) }
+        TracedHands.read[name] = hand
+        return hand
     }
 }
 
@@ -66,6 +70,9 @@ enum TracedHands {
         TracedHand(name: "patrick-hand", typeface: "Patrick Hand", designer: "Patrick Wagesreiter"),
         TracedHand(name: "architects-daughter", typeface: "Architects Daughter", designer: "Kimberly Geswein"),
     ]
+
+    /// The outlines read so far, by name (see `TracedHand.outlines`).
+    fileprivate static var read: [String: Hand] = [:]
 }
 
 /// The part of the Keep page for the traced hands. Shown with "developer tools" on.
@@ -85,8 +92,6 @@ private struct TracedHandRow: View {
     let traced: TracedHand
     @ObservedObject private var hands: HandStore
     @State private var drawing = false
-    /// Read once, when the row first needs it: the file is a few hundred kilobytes.
-    @State private var outlines: Hand? = nil
 
     init(traced: TracedHand) {
         self.traced = traced
@@ -112,17 +117,20 @@ private struct TracedHandRow: View {
                     .accessibilityLabel("good morning, love, in the hand traced over \(traced.typeface)")
             }
             Button(drawn == 0 ? "Start tracing" : "Go on tracing") {
-                if outlines == nil { outlines = traced.outlines }
                 drawing = true
             }
             .buttonStyle(SecondaryButton())
             PublishButton(store: traced.store, which: traced.name, button: "Publish \(traced.typeface)")
         }
         .fullScreenCover(isPresented: $drawing) {
+            // The outlines are fetched here, as the page opens, and not kept in
+            // a @State set by the button: the row's body never reads such a
+            // state, so SwiftUI hands this closure the value from before the
+            // tap (nil), and the first page opened had no letters to trace.
             HandEditor(
                 store: traced.store,
                 style: Theme.style,
-                trace: outlines,
+                trace: traced.outlines,
                 icon: false,
                 tools: false
             )
